@@ -1,0 +1,118 @@
+name: quroosh_menu
+description: A new Flutter project.
+
+
+publish_to: 'none'
+
+
+version: 1.0.6
+
+environment:
+  sdk: '>=2.16.0 <5.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+
+
+  cupertino_icons: ^1.0.6
+  crypto: ^3.0.3
+  internet_connection_checker: ^1.0.0+1
+  percent_indicator: ^4.2.3
+  cached_network_image: ^3.3.1
+  provider: ^6.1.2
+  sqflite: ^2.3.3
+  path: ^1.9.0
+  intl: ^0.19.0
+  rflutter_alert: ^2.0.7
+  flutter_animated_dialog: ^2.0.1
+  fluttertoast: ^8.2.8
+  shared_preferences: ^2.2.3
+  dio: ^5.4.3+1
+  charset_converter: ^2.2.0
+  workmanager: ^0.5.2
+  easy_localization: ^3.0.7
+  visibility_detector: ^0.4.0+2
+  flutter_barcode_listener: ^0.1.4
+  image_picker: ^1.1.0
+  searchfield: ^1.0.1
+  google_fonts: ^4.0.4
+  dropdown_search: ^5.0.6
+  clipboard: ^0.1.3
+  sqflite_common_ffi: ^2.3.3
+  country_flags: ^2.2.0
+  dotted_border:
+  add_to_cart_animation: ^2.0.3
+  table_calendar: ^3.0.9
+  syncfusion_flutter_gauges: ^25.1.40
+  url_launcher: ^6.2.4
+  uuid: ^4.3.3
+  open_app_file:
+  flutter_custom_clippers: ^2.1.0
+  animated_notch_bottom_bar: ^1.0.3
+  card_swiper: ^3.0.1
+  responsive_builder: ^0.7.0
+  flutter_widgetz: ^9.7.1
+  network_info_plus:
+  go_router: ^14.1.3
+  motion_tab_bar: ^2.0.4
+  circular_bottom_navigation: ^2.4.0
+  awesome_bottom_bar: ^1.2.4
+  flutter_local_notifications: ^17.1.2
+  mssql_connection: ^1.1.3
+  ready_extensions_dart: ^1.3.1
+  client_server_sockets: ^1.0.1
+  html: ^0.15.4
+  flutter_easyloading: ^3.0.5
+  screenshot: ^3.0.0
+  image: '3.3.0'
+  esc_pos_utils: '1.1.0'
+  maxx_sunmi_printer: ^0.0.6
+  flutter_esc_pos_network: ^1.0.2
+  flutter_simple_bluetooth_printer: '0.1.4'
+  flutter_pos_printer_platform: '1.4.2'
+  pretty_qr_code: ^3.3.0
+  flutter_blue_plus: '1.20.7'
+  sql_conn: ^0.0.3
+  mysql_client: ^0.0.27
+
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+
+
+  flutter_lints: ^2.0.0
+
+flutter:
+
+
+  uses-material-design: true
+  assets:
+    - assets/login_icons/
+    - assets/home_icons/
+    - assets/
+    - assets/payment_icons/
+    - assets/image_use/
+    - assets/app_icons/
+    - assets/HacenTunisia.ttf
+    - assets/translations/ar-EG.json
+    - assets/translations/en-US.json
+    - assets/resources/capabilities.json
+
+
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Cairo/Cairo-SemiBold.ttf
+        - asset: assets/fonts/Cairo/Cairo-Regular.ttf
+        - asset: assets/fonts/Cairo/Cairo-Medium.ttf
+        - asset: assets/fonts/Cairo/Cairo-Light.ttf
+        - asset: assets/fonts/Cairo/Cairo-ExtraLight.ttf
+        - asset: assets/fonts/Cairo/Cairo-ExtraBold.ttf
+        - asset: assets/fonts/Cairo/Cairo-Bold.ttf
+        - asset: assets/fonts/Cairo/Cairo-Black.ttf

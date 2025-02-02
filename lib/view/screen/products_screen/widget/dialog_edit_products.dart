@@ -1,0 +1,199 @@
+import 'package:quroosh_menu/controller/helper/core_export.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_animated_dialog/flutter_animated_dialog.dart';
+import 'package:provider/provider.dart';
+import '../../../../responsive_layout.dart';
+
+
+class DialogEditProducts extends StatefulWidget {
+  const DialogEditProducts({Key? key});
+
+  @override
+  dialogEditProducts createState() => dialogEditProducts();
+}
+
+class dialogEditProducts extends State<DialogEditProducts> {
+
+
+  late CartController cartController;
+  late AppDataController appDataController;
+  late ProductsController productsController;
+  late Size size;
+  @override
+  Widget build(BuildContext context) {
+    size = MediaQuery.of(context).size;
+    cartController=Provider.of(context);
+    appDataController=Provider.of(context);
+    productsController=Provider.of(context);
+    return ResponsiveLayout(
+      mobileBody:tabletBody() ,
+      tabletBody:tabletBody() ,
+    );
+  }
+
+  Widget tabletBody() {
+    bool isOrientation= MediaQuery.of(context).orientation == Orientation.landscape;
+    return SizedBox(
+        height: size.height*0.35,
+        width: isOrientation?size.width*0.45:size.width*0.8,
+        child: Column(
+      children: [
+        Expanded(flex: 1,
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.purpleColor,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(25),
+                  topRight: Radius.circular(25),
+                )
+              ),
+              width: double.infinity,
+              child: ARText(title: LocaleKeys.Edit_price.tr(),
+                size: PSize.medium,
+                fontColor: AppColors.white,
+              ),
+            )),
+        Expanded(flex: 2,
+            child: Container(
+              color: AppColors.white,
+              width: double.infinity,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Expanded(flex: 1,
+                      child:ARText(title: LocaleKeys.enter_price.tr(),
+                        size: PSize.medium,
+                        fontColor: AppColors.black,
+
+                      )),
+                  Expanded(flex:4,child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: size.width * 0.01),
+                    alignment: Alignment.center,
+                    child: ARTextField(
+                        controller: cartController.itemEditPriceController,
+                        readOnly: !appDataController.appData.editPrice,
+                        onChanged: (value){
+                          bool a=true;
+                          try{
+                            double.parse(value);
+                          } on FormatException {
+                            a=false;
+                            ToastWidget.getToastModel(LocaleKeys.Negative_characters_not_allowed.tr(), context);
+                          } finally {
+                            if(a){}
+                          }
+                        },
+                        textInputType: TextInputType.number,
+                        inputFormatters:[FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
+                        hintText: NumberConverter.convertPriceZero(cartController.saleItem.unit_price),
+                        contentPadding: EdgeInsets.all(0),
+                        textAlign: TextAlign.center,
+                        enabledInputBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: AppColors.grey),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        focuseInputBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: AppColors.grey),
+                          borderRadius: BorderRadius.circular(20),
+                        )
+                    ),)),
+                ],
+              ),
+            )
+        ),
+        Expanded(flex: 1,
+            child: Container(
+              decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(25),
+                    bottomRight: Radius.circular(25),
+                  )
+              ),
+              padding: EdgeInsets.symmetric(vertical: size.height*0.02),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  InkWell(
+                    onTap:  () async {
+                      bool a = true;
+                      try {
+                        double.parse(cartController.itemEditPriceController.text.toString());
+                      } on FormatException {
+                        setState(() {
+                          a = false;
+                        });
+                        ToastWidget.getToastModel(LocaleKeys.Negative_characters_not_allowed.tr(), context);
+                      } finally {
+                        if (a) {
+                          await productsController.setUpdateProductPrice(double.parse(cartController.itemEditPriceController.text.toString()), cartController.saleItem.product_code);
+                          cartController.setProductVariantsPrice(updatePrice: double.parse(cartController.itemEditPriceController.text.toString()));
+                          Navigator.pop(context);
+                        }
+                      }
+                    },
+                    child: Container(
+                      color: AppColors.purpleColor,
+                      width: isOrientation?size.width/5:size.width/3,
+                      alignment: Alignment.center,
+                      child: ARText(title:LocaleKeys.add.tr(), size: PSize.medium,),
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () async {
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      width: isOrientation?size.width/5:size.width/3,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.purpleColor,width: 2)
+                      ),
+                      child: ARText(title:LocaleKeys.cancel.tr(), size: PSize.medium,fontColor: AppColors.purpleColor,),
+                    ),
+                  ),
+                ],
+              ),
+            )),
+      ],
+    ));
+  }
+
+  quantumItem(int quantum) {
+    return InkWell(
+      onTap: () {
+        cartController.setItemQuantity(double.parse(quantum.toString()));
+      },
+      child: Container(
+        height:size.height * 0.05,
+         width:size.width * 0.035,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: Colors.red,
+          borderRadius: BorderRadius.circular(5),
+        ),
+        margin: EdgeInsets.only(right: size.width * 0.003,),
+        child: ARText(
+          title: quantum.toString(),
+          size: PSize.small,
+          fontColor: AppColors.white,
+        ),
+      ),
+
+    );
+  }
+
+}
+editProduct(BuildContext context) {
+  return showAnimatedDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (BuildContext context) {
+      return Dialog(
+          child: DialogEditProducts());},
+    animationType: DialogTransitionType.slideFromBottom,
+    curve: Curves.fastOutSlowIn,
+    duration: Duration(milliseconds: 500),
+  );
+}
