@@ -38,8 +38,8 @@ void callbackDispatcher() async {
           AppDataController appDataController=AppDataController(sharedPreferences: prefs);
           PostApiController post=PostApiController();
           UpdateDataController update=UpdateDataController();
-          await post.postDataAllToApi(appDataController);
-          await update.updateSynchronizationData(appDataController);
+         // await post.postDataAllToApi(appDataController);
+//          await update.updateSynchronizationData(appDataController);
           await appDataController.loginUser(appDataController.appData.userId);
           if(!PosNotification) {
             await showNotification('لقد تمت مزامنة مبيعاتك الى النظام وتحديث بيانات التطبيق',"مرحبا ${appDataController.appData.firstName}",);

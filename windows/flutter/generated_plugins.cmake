@@ -5,9 +5,8 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   charset_converter
   file_selector_windows
-  flutter_pos_printer_platform
+  flutter_pos_printer_platform_image_3
   maxx_sunmi_printer
-  network_info_plus_windows
   url_launcher_windows
 )
 

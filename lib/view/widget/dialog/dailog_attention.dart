@@ -3,7 +3,7 @@ import 'package:quroosh_menu/controller/invoice_print_controller/invoice_print_c
 import 'package:quroosh_menu/model/database/database_model/sales.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animated_dialog/flutter_animated_dialog.dart';
+import 'package:flutter_animated_dialog_updated/flutter_animated_dialog.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../model/database/database_model/orders.dart';
@@ -141,40 +141,50 @@ dialogUpdateOrder(context,OrderController orderController,CartController cartCon
           backgroundColor: Theme.of(context).cardColor,
           child: dialogAttention(context,LocaleKeys.Confirm_changes_the_request.tr(),
                   ()async {
-                    if (await NetworkCheckerImplement().getLocalIPAddress()!='') {
+                    if (await NetworkCheckerImplement().getLocalIPAddress() !=
+                        '') {
                       loadingDialog();
                       //orderController.setOrderStatus(cartController,printInvoice?2:1);
-                      await orderController.addOrder(
-                          appDataController, cartController, order: true,
+                      bool addNewOrder=await orderController.addOrder(
+                          appDataController, cartController, context,
+                          order: true,
                           orderUpdate: true);
-                      if(appDataController.connectCashier.type==1){
-                        await serverSocket.sendOrderToServer(appDataController,
-                            orderController.orderData.orders!).then((onValue){
-                          if(onValue==1){
-                            doneDialogPop();
-                          }else if(onValue==3){
-                            ToastWidget.getToastModel("يرجئ اضافة اعدادات الكاشير", context);
-                          }else{
-                            doneDialogPop(type: 2);
-                          }
-                        });
-                      }
-                      else{
+                      if (addNewOrder) {
+                        if (appDataController.connectCashier.type == 1) {
+                          await serverSocket.sendOrderToServer(
+                              appDataController,
+                              orderController.orderData.orders!).then((
+                              onValue) {
+                            if (onValue == 1) {
+                              doneDialogPop();
+                            } else if (onValue == 3) {
+                              ToastWidget.getToastModel(
+                                  "يرجئ اضافة اعدادات الكاشير", context);
+                            } else {
+                              doneDialogPop(type: 2);
+                            }
+                          });
+                        }
+                        else {
+                          closeLoadingDialog();
+                          doneDialogPop();
+                        }
+                        if (printInvoice) {
+                          await invoicePrintController.setInvoiceDataForPrint(
+                            sales: cartController.sales,
+                            invoiceItems: cartController.orderItemsList,
+                          );
+                          cartController.restData();
+                          context.go('/PrintScreen');
+                        } else {
+                          cartController.restData();
+                          context.go("/MenuScreen");
+                        }
+                      } else {
                         closeLoadingDialog();
-                        doneDialogPop();
+                        ToastWidget.getToastModel(
+                            "هناك مشكلة في ارسال البيانات للسرفر", context);
                       }
-                      if(printInvoice){
-                        await invoicePrintController.setInvoiceDataForPrint(
-                          sales: cartController.sales,
-                          invoiceItems: cartController.orderItemsList,
-                        );
-                        cartController.restData();
-                        context.go('/PrintScreen');
-                      }else{
-                        cartController.restData();
-                        context.go("/MenuScreen");
-                      }
-
                     } else {
                       ToastWidget.getToastModel(
                           LocaleKeys.wifi_wrong.tr(), context);

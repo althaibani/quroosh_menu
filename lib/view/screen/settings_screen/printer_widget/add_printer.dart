@@ -1004,13 +1004,17 @@ class addPrinterW extends State<addPrinterWidget> {
                               children: [
                                 InkWell(
                                   onTap: () async {
+                                    if(printerController.printerNameController.text!=""){
                                     await printerController.addNewPrinter();
                                     appDataController.setPrinterChild(PrinterListDefinitions());
                                     printerController.restAddPrinter();
                                     printerController.restPrintingStream();
                                     printerController.getAllPrinter();
                                     invoicePrintController.getPrinters();
-                                  },
+                                  }else{
+                                    ToastWidget.getToastModel(LocaleKeys.empty_fields.tr, context);
+                                    }
+                                    },
                                   child: Container(
                                     color: AppColors.purpleColor,
                                     width: isOrientation

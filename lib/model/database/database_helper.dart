@@ -365,6 +365,7 @@ class DatabaseHelper {
   `name` varchar(55) NOT NULL,
   `rate` decimal(12,4) NOT NULL,
   `auto_update` tinyint(1) NOT NULL DEFAULT '0',
+  `symbol_logo_url` text DEFAULT null,
   `symbol` varchar(50) DEFAULT NULL
 )
         '''
@@ -2731,6 +2732,7 @@ CREATE TABLE IF NOT EXISTS `sma_data_app_use` (
 `delete_from_cart` int NOT NULL DEFAULT '1',
 `default_customer_phone` TEXT,
 `default_customer_name` TEXT,
+`symbol_logo_url` text DEFAULT null,
 `tobacco_tax` TINYINT(3) NOT NULL DEFAULT '100',
 `default_customer_id` TEXT
 );
@@ -2851,12 +2853,16 @@ CREATE TABLE IF NOT EXISTS `sma_coupons_products` (
         '''
       );
 
-    }, version: 2,onUpgrade: _onUpgrade);
+    }, version: 3,onUpgrade: _onUpgrade);
     return db;
   }
 
   void _onUpgrade(Database db, int oldVersion, int newVersion){
-    if(oldVersion <newVersion){
+    if(  oldVersion <newVersion){
+      db.execute("ALTER TABLE sma_currencies ADD COLUMN symbol_logo_url text DEFAULT null;");
+      db.execute("ALTER TABLE sma_data_app_use ADD COLUMN symbol_logo_url text DEFAULT null;");
+    }
+    if(oldVersion <2){
       db.execute("ALTER TABLE sma_settings ADD COLUMN tobacco_tax TINYINT(3) NOT NULL DEFAULT '100';");
       db.execute("ALTER TABLE sma_data_app_use ADD COLUMN tobacco_tax TINYINT(3) NOT NULL DEFAULT '100';");
       db.execute("ALTER TABLE sma_categories ADD COLUMN isTobacco TINYINT(1) NOT NULL DEFAULT '0';");
@@ -3815,6 +3821,7 @@ CREATE TABLE IF NOT EXISTS `sma_coupons_products` (
         apiKey: taskMap[index]['api_key'],
         tobaccoTax: taskMap[index]['tobacco_tax'],
         warehouseCode: taskMap[index]['warehouse_code'],
+        symbolLogoUrl: taskMap[index]['symbol_logo_url'],
         billerId: taskMap[index]['biller_id'],
         userId: taskMap[index]['user_id'],
         userName: taskMap[index]['user_name'],
@@ -4169,7 +4176,8 @@ CREATE TABLE IF NOT EXISTS `sma_coupons_products` (
     List<Map<String, dynamic>> taskMap = await db.rawQuery(rawQuery);
     return List.generate(taskMap.length, (index) {
       return Currencies(id: taskMap[index]['id'], name: taskMap[index]['name'],code: taskMap[index]['code'],
-          rate: taskMap[index]['rate'],auto_update: taskMap[index]['auto_update'],symbol: taskMap[index]['symbol']);
+          rate: taskMap[index]['rate'],symbol_logo_url: taskMap[index]['symbol_logo_url'],
+          auto_update: taskMap[index]['auto_update'],symbol: taskMap[index]['symbol']);
     });
   }
   Future<List<ApiKeys>> retrieveApiKeysFromDb(rawQuery) async{

@@ -10,17 +10,25 @@ import 'package:network_info_plus/network_info_plus.dart';
 
 
 
-class SqlServerController2 with ChangeNotifier {
+class SqlServerController with ChangeNotifier {
   late Socket clint;
   int port=0;
-  String ipAddress='',userName='',userId='',waiterId='';
+  String ipAddress='',userName='',userId='',waiterId='',queryData='';
   bool isConnected=false;
   bool connecting=false;
   final SqlServerDatabaseHelper sqlServerDatabaseHelper= SqlServerDatabaseHelper();
-  final sqlConnection = MssqlConnection.getInstance();
-
+  MssqlConnection sqlConnection = MssqlConnection.getInstance();
+  Future<bool> getConnect(AppDataController appDataController)async{
+    sqlConnection = MssqlConnection.getInstance();
+    print("${sqlConnection.isConnected} sqlConnection.isConnected");
+    await connectToServer(appDataController);
+    sqlConnection = MssqlConnection.getInstance();
+    print("${sqlConnection.isConnected} sqlConnection.isConnected");
+    return isConnected;
+  }
   Future<void> connectToServer(AppDataController appDataController) async {
     try{
+      print("${appDataController.connectCashier.toMap()} value");
       await sqlConnection.connect(
           ip:appDataController.connectCashier.ipAddress.toString(),
           port: appDataController.connectCashier.port.toString(),
@@ -32,14 +40,17 @@ class SqlServerController2 with ChangeNotifier {
         if (value) {
   //        toastMessage("Connection Established", color: Colors.green);
           isConnected=value;
-          print("$isConnected isConnected");
+          print("$isConnected isConnected ");
         } else {
+          print("$isConnected isConnected value");
 //          toastMessage("Connection Failed", color: Colors.redAccent);
+          isConnected=false;
         }
       });
     }catch(e){
       print("$e no Connected");
       connecting=false;
+      isConnected=false;
     }
     notifyListeners();
   }
@@ -69,9 +80,16 @@ class SqlServerController2 with ChangeNotifier {
     }
     notifyListeners();
   }
+  doInsert(query)async{
+    try{
+      queryData= await sqlConnection.writeData(query);
+    }catch(e){
+      queryData=e.toString();
+    }
+    notifyListeners();
+  }
   Future<void> getTablesFormServer() async {
     try {
-
       List<Sales> result = await sqlServerDatabaseHelper.retrieveSalesFromDb("SELECT * FROM sma_orders");
       log("${result.length} result");
       log("${result.first.toMap()} result");

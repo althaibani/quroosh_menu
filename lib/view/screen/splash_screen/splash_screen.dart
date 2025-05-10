@@ -103,7 +103,6 @@ class _SplashScreenState extends State<SplashScreen> {
     if(appDataController.connectCashier.id!=null&& appDataController.connectCashier.allowConnect){
       if(appDataController.connectCashier.type==1){
         inetSever();
-
       }else{
         inetSqlSever();
       }

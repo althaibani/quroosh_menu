@@ -407,6 +407,20 @@ class GetExpenseCategories{
     );
   }
 }
+class GetCurrencies{
+  List<Currencies>? currencies;
+  GetCurrencies({this.currencies});
+  factory GetCurrencies.fromJson(Map<String, dynamic> json) {
+    return GetCurrencies(
+      currencies: json['data'] != null &&
+          json['data'] is List &&
+          json['data'].isNotEmpty &&
+          json['data'][0] is Map<String, dynamic>
+          ? List<Currencies>.from(json['data'].map((x) => Currencies.fromMap(x)))
+          : null,
+    );
+  }
+}
 class GetCustomerGroups{
   List<CustomerGroups>? customerGroups;
   GetCustomerGroups({this.customerGroups});

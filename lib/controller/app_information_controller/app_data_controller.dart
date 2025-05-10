@@ -11,6 +11,7 @@ import '../../model/database/database_model/Printers.dart';
 import '../../model/database/database_model/api_keys.dart';
 import '../../model/database/database_model/app_data_model.dart';
 import '../../model/database/database_model/connect_cashier.dart';
+import '../../model/database/database_model/currencies.dart';
 import '../../model/database/database_model/drop_down_model.dart';
 import '../../model/database/database_model/payments.dart';
 import '../../model/database/database_model/resturant_tables.dart';
@@ -27,7 +28,7 @@ class AppDataController with ChangeNotifier {
   final TextEditingController ipAddressController = TextEditingController();
   ConnectCashier connectCashier=ConnectCashier(databaseName: 'olivetest');
   String timeString='';
-  String appVersion='V1.0.6';
+  String appVersion='V1.1.0';
   String? specificVersions;
   Payments paymentsVisa=Payments();
   ResturantTables resturantTables=ResturantTables();
@@ -112,6 +113,10 @@ class AppDataController with ChangeNotifier {
     appData.logoImage=listSettings.last.logo.toString();
     appData.logoImage2=listSettings.last.logo2.toString();
     appData.defaultCurrency=listSettings.last.default_currency.toString();
+    List<Currencies> currencyList=await _databaseHelper.retrieveCurrencyFromDb('SELECT * FROM sma_currencies where code = "${appData.defaultCurrency}"');
+    if(currencyList.isNotEmpty){
+      appData.symbolLogoUrl=currencyList.first.symbol_logo_url.toString();
+    }
     appData.isLaundry=int.parse(listSettings.last.IsLundry==null?"0":listSettings.last.IsLundry.toString())==1?true:false;
     appData.isStation=int.parse(listSettings.last.isStation==null?"0":listSettings.last.isStation.toString())==1?true:false;
     appData.defaultBiller =listSettings.first.default_biller.toString();

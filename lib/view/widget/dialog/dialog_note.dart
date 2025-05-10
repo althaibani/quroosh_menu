@@ -1,7 +1,7 @@
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animated_dialog/flutter_animated_dialog.dart';
+import 'package:flutter_animated_dialog_updated/flutter_animated_dialog.dart';
 import 'package:provider/provider.dart';
 
 
@@ -44,8 +44,9 @@ class DialogNote  extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: size.width * 0.025),
                   alignment: Alignment.center,
                   child: ARTextField(
-                      controller: product?notController:cartController.notController,
-                      textInputType: TextInputType.number,
+                      controller: product?notController:
+                      cartController.notController,
+                      textInputType: TextInputType.text,
                       hintText: "",
                       contentPadding: EdgeInsets.zero,
                       textAlign: TextAlign.center,

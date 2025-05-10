@@ -273,11 +273,13 @@ class tabletCartWidget extends State<TabletCartWidget> {
                   Expanded(flex: 1,child:  InkWell(
                     onTap: () async {
                       if(cartController.saleItemsList.isNotEmpty){
-                        if(appDataController.connectCashier.type==2&&sqlServerController.isConnected){
+                        loadingDialog();
+                        if(appDataController.connectCashier.type==2&&await sqlServerController.getConnect(appDataController)){
                           await addNewOrder(context);
                         }else if(appDataController.connectCashier.type==1){
                           await addNewOrder(context);
                         }else{
+                          closeLoadingDialog();
                           ToastWidget.getToastModel('الرجاء الارتباط بالسرفر', context);
                         }
                       }else{
@@ -299,11 +301,13 @@ class tabletCartWidget extends State<TabletCartWidget> {
                   Container():Expanded(flex: 1,child:  InkWell(
                     onTap: () async {
                       if(cartController.saleItemsList.isNotEmpty){
-                        if(appDataController.connectCashier.type==2&&sqlServerController.isConnected){
+                        loadingDialog();
+                        if(appDataController.connectCashier.type==2&&await sqlServerController.getConnect(appDataController)){
                           await addNewOrder(context,printInvoice: true);
                         }else if(appDataController.connectCashier.type==1){
                           await addNewOrder(context,printInvoice: true);
                         }else{
+                          closeLoadingDialog();
                           ToastWidget.getToastModel('الرجاء الارتباط بالسرفر', context);
                         }
                       }else{
@@ -647,11 +651,13 @@ class tabletCartWidget extends State<TabletCartWidget> {
                       Expanded(flex: 1,child:  InkWell(
                         onTap: () async {
                           if(cartController.saleItemsList.isNotEmpty){
-                            if(appDataController.connectCashier.type==2&& sqlServerController.isConnected){
+                            loadingDialog();
+                            if(appDataController.connectCashier.type==2&& await sqlServerController.getConnect(appDataController)){
                               await addNewOrder(context);
                             }else if(appDataController.connectCashier.type==1){
                               await addNewOrder(context);
                             }else{
+                              closeLoadingDialog();
                               ToastWidget.getToastModel('الرجاء الارتباط بالسرفر', context);
                             }
                           }else{
@@ -673,11 +679,13 @@ class tabletCartWidget extends State<TabletCartWidget> {
                       Container():Expanded(flex: 1,child:  InkWell(
                         onTap: () async {
                           if(cartController.saleItemsList.isNotEmpty){
-                            if(appDataController.connectCashier.type==2&&sqlServerController.isConnected){
+                            loadingDialog();
+                            if(appDataController.connectCashier.type==2&&await sqlServerController.getConnect(appDataController)){
                               await addNewOrder(context,printInvoice: true);
                             }else if(appDataController.connectCashier.type==1){
                               await addNewOrder(context,printInvoice: true);
                             }else{
+                              closeLoadingDialog();
                               ToastWidget.getToastModel('الرجاء الارتباط بالسرفر', context);
                             }
                           }else{
@@ -793,39 +801,45 @@ class tabletCartWidget extends State<TabletCartWidget> {
   Future<void> addNewOrder(BuildContext context,{bool printInvoice=false})async {
     if (await NetworkCheckerImplement().getLocalIPAddress()!='') {
       if (cartController.sales.reference_no != 0 && cartController.sales.reference_no != null) {
+        closeLoadingDialog();
         dialogUpdateOrder(context, orderController, cartController, appDataController, serverSocket,invoicePrintController,printInvoice:printInvoice);
       } else {
-        loadingDialog();
+//        loadingDialog();
         //orderController.setOrderStatus(cartController,printInvoice?2:1);
-        await orderController.addOrder(appDataController, cartController, order: true);
-        if (appDataController.connectCashier.type == 1) {
-          await serverSocket.sendOrderToServer(appDataController,
-              orderController.orderData.orders!).then((onValue) {
-                print("${onValue} onValue");
-                closeLoadingDialog();
-            if(onValue==1){
-              doneDialogPop();
-            }else if(onValue==3){
-              ToastWidget.getToastModel("يرجئ اضافة اعدادات الكاشير", context);
-            }else{
-              doneDialogPop(type: 2);
-            }
-          });
-        }
-        else {
-          closeLoadingDialog();
-          doneDialogPop();
-        }
-        if(printInvoice){
-          await invoicePrintController.setInvoiceDataForPrint(
-            sales: cartController.sales,
-            invoiceItems: cartController.saleItemsList,
-          );
-          cartController.restData();
-          context.go('/PrintScreen');
+        bool addNewOrder=await orderController.addOrder(appDataController, cartController,context, order: true);
+        if(addNewOrder){
+          if (appDataController.connectCashier.type == 1) {
+            await serverSocket.sendOrderToServer(appDataController,
+                orderController.orderData.orders!).then((onValue) {
+              print("${onValue} onValue");
+              closeLoadingDialog();
+              if(onValue==1){
+                doneDialogPop();
+              }else if(onValue==3){
+                ToastWidget.getToastModel("يرجئ اضافة اعدادات الكاشير", context);
+              }else{
+                doneDialogPop(type: 2);
+              }
+            });
+          }
+          else {
+            closeLoadingDialog();
+            doneDialogPop();
+          }
+          if(printInvoice){
+            await invoicePrintController.setInvoiceDataForPrint(
+              sales: cartController.sales,
+              invoiceItems: cartController.saleItemsList,
+            );
+            cartController.restData();
+            context.go('/PrintScreen');
+          }else{
+            cartController.restData();
+            context.go("/MenuScreen");
+          }
         }else{
-          cartController.restData();
-          context.go("/MenuScreen");
+          closeLoadingDialog();
+          ToastWidget.getToastModel("هناك مشكلة في ارسال البيانات للسرفر", context);
         }
       }
     } else {

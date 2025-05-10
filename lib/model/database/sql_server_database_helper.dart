@@ -8,7 +8,7 @@ import 'database_model/sale_items.dart';
 import 'database_model/sales.dart';
 
 
-class SqlServerDatabaseHelper2 {
+class SqlServerDatabaseHelper {
   final sqlConnection = MssqlConnection.getInstance();
 
   Future<List<Sales>> retrieveSalesFromDb(query) async {
@@ -171,9 +171,14 @@ class SqlServerDatabaseHelper2 {
       List<dynamic> values = [];
       orderItem.toSqlMap().forEach((key, value) {
         keys.add(key);
-        values.add(value);
+        if (key == "product_name") {
+          values.add("N'$value'"); // إضافة N' قبل القيم النصية
+        } else {
+          values.add(value);
+        }
       });
-      var sql="INSERT INTO sma_order_items (${keys.join(', ')}) VALUES (${values.map((v) => "${v!=null?"'$v'":v}").join(', ')});";
+      var sql = "INSERT INTO sma_order_items (${keys.join(', ')}) VALUES (${values.map((v) => v != null ? (v is String && !v.startsWith("N'") ? "'$v'" : v) : "NULL").join(', ')});";
+//      var sql="INSERT INTO sma_order_items (${keys.join(', ')}) VALUES (${values.map((v) => "${v!=null?"'$v'":v}").join(', ')});";
       log(sql);
       String result= await sqlConnection.writeData(sql);
       print("$result result");
@@ -251,9 +256,14 @@ class SqlServerDatabaseHelper2 {
       }else{
         orderItem.toSqlMap().forEach((key, value) {
           keys.add(key);
-          values.add(value);
+          if (key == "product_name") {
+            values.add("N'$value'"); // إضافة N' قبل القيم النصية
+          } else {
+            values.add(value);
+          }
         });
-        var sql="INSERT INTO sma_order_items (${keys.join(', ')}) VALUES (${values.map((v) => "${v!=null?"'$v'":v}").join(', ')});";
+//        var sql="INSERT INTO sma_order_items (${keys.join(', ')}) VALUES (${values.map((v) => "${v!=null?"'$v'":v}").join(', ')});";
+        var sql = "INSERT INTO sma_order_items (${keys.join(', ')}) VALUES (${values.map((v) => v != null ? (v is String && !v.startsWith("N'") ? "'$v'" : v) : "NULL").join(', ')});";
         log(sql);
         String result= await sqlConnection.writeData(sql);
         print("$result result");

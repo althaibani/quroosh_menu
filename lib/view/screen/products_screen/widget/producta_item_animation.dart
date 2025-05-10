@@ -37,7 +37,7 @@ class ProductsItemWidgetAnim extends StatelessWidget {
       ),
       child: productsImageWidget(width: size.width,height: size.height*0.15,radius: 15,image:product.image.toString(),type: 2,),
     );
-
+    print("${appDataController.appData.symbolLogoUrl} appDataController.appData.symbolLogoUrl");
     return InkWell(
 
       onTap: () async{
@@ -117,11 +117,21 @@ class ProductsItemWidgetAnim extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                         fontColor: AppColors.white,
                       ),
-                      ARText(title: "${appDataController.appData.defaultCurrency} ${NumberConverter.convertPriceZero(product.price)}",
-                        size: isOrientation?PSize.medium:PSize.medium,
-                        fontWeight: FontWeight.w500,
-                        fontColor: AppColors.white,
-                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ARText(title: "${appDataController.appData.symbolLogoUrl!=null&&appDataController.appData.symbolLogoUrl!=""?"":appDataController.appData.defaultCurrency+" "}${NumberConverter.convertPriceZero(product.price)}",
+                            size: isOrientation?PSize.medium:PSize.medium,
+                            fontWeight: FontWeight.w500,
+                            fontColor: AppColors.white,
+                          ),
+                          SizedBox(width: 2,),
+                          appDataController.appData.symbolLogoUrl!=null&&appDataController.appData.symbolLogoUrl!=""?
+                          customImageWidget(width: 15,height: 15,radius: 0,
+                            image:appDataController.appData.symbolLogoUrl.toString(),
+                            type: 1,colors:AppColors.white,):Container(),
+                        ],
+                      )
                     ],
                   ),
                 )

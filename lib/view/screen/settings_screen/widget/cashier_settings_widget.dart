@@ -1,9 +1,11 @@
+import 'package:path/path.dart';
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../model/database/database_model/drop_down_model.dart';
 import '../../../../responsive_layout.dart';
+import '../../../widget/dialog/dialog_sql_q.dart';
 import 'components/component_widget.dart';
 
 class CashierSettingsWidget extends StatelessWidget {
@@ -50,7 +52,7 @@ class CashierSettingsWidget extends StatelessWidget {
                   ? addSettingButton()
                   :
               appDataController.cashierSettingType == 1
-                  ? settingViewWidget()
+                  ? settingViewWidget(context)
                   : addSettingWidget(context)
             ],
           ),
@@ -76,7 +78,7 @@ class CashierSettingsWidget extends StatelessWidget {
     ));
   }
 
-  Widget settingViewWidget() {
+  Widget settingViewWidget(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: isOrientation ? 20 : 0),
       child: Column(
@@ -96,9 +98,9 @@ class CashierSettingsWidget extends StatelessWidget {
                     titleWidget(
                         "${LocaleKeys.application_setting.tr()} ${LocaleKeys
                             .cashier.tr()}"),
-                    IconButton(onPressed: () {
+                    InkWell(onTap: () {
                       appDataController.setCashierSettingType(2);
-                    }, icon: Icon(Icons.edit,
+                    },child: Icon(Icons.edit,
                       color: AppColors.purpleColor1,
                     ))
                   ],

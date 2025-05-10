@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter_pos_printer_platform/flutter_pos_printer_platform.dart';
+import 'package:flutter_pos_printer_platform_image_3/flutter_pos_printer_platform_image_3.dart';
 import 'package:quroosh_menu/model/database/database_model/bluetooth_device.dart';
 
 import '../../model/database/database_helper.dart';

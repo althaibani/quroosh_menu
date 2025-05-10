@@ -23,6 +23,7 @@ class AppDataModel {
     bool itemAddition;
     var siteName;
     var defaultCurrency;
+    var symbolLogoUrl;
     var logoImage2;
     var logoImage;
     bool isStation;
@@ -75,6 +76,7 @@ class AppDataModel {
         this.paymentPrefix,
         this.salesPrefix,
         this.defaultBiller,
+        this.symbolLogoUrl,
         this.isRestaurant=false,
         this.deleteFromCart=true,
         this.plusMinusFromCart=true,
@@ -112,6 +114,7 @@ class AppDataModel {
             siteName: map['site_name'],
             defaultCurrency: map['default_currency'],
             logoImage2: map['logo2'],
+            symbolLogoUrl: map['symbol_logo_url'],
             logoImage: map['logo'],
             isStation: map['isStation']==1?true:false,
             isLaundry: map['IsLundry']==1?true:false,
@@ -157,6 +160,7 @@ class AppDataModel {
             'default_currency': defaultCurrency,
             'logo2': logoImage2,
             'logo': logoImage,
+            'symbol_logo_url': symbolLogoUrl,
             'tobacco_tax': tobaccoTax,
             'isStation': isStation?1:0,
             'IsLundry': isLaundry?1:0,

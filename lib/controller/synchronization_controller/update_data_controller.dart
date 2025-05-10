@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:quroosh_menu/services/remoteData/remote_data_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -358,6 +359,35 @@ class UpdateDataController {
     }
     return responseType;
   }
+  Future<int> getUpdateCurrenciesFromApi() async {
+    int responseType=1;
+    if (await NetworkCheckerImplement().isConnected) {
+      try {
+        await RemoteDataSource().getDataRequest(
+          endPoint: ApiConstantsV2.currencies,
+          query: {
+            "api-key": apiKey,
+          },
+        ).then((value) async {
+          if (value.statusCode == 200) {
+            GetCurrencies currencies = GetCurrencies.fromJson(value.data);
+            if(currencies.currencies!=null){await _databaseHelper.insertTableDB("sma_currencies",currencies.currencies);}
+          }else{
+            responseType=2;
+          }
+        }
+        );
+      }catch(e){
+        responseType = 2;
+        print('$e in currencies ');
+        ToastWidget.getToast('$e in currencies ');
+      }}
+    else {
+      responseType=3;
+    }
+    return responseType;
+  }
+
   Future<int> getUpdateCompaniesFromApi() async {
     int responseType=1;
     if (await NetworkCheckerImplement().isConnected) {
@@ -766,7 +796,7 @@ class UpdateDataController {
 
 
 
-  Future<int> updateSynchronizationData(AppDataController appDataController,{bool allProducts=false})async {
+  Future<int> updateSynchronizationData(AppDataController appDataController,BuildContext context,{bool allProducts=false})async {
     int responseType = 1;
     if (await NetworkCheckerImplement().isConnected) {
       try {
@@ -791,9 +821,11 @@ class UpdateDataController {
         await getUpdateProductPricesFromApi();
         await postCustomerToApiIFNotFound();
         await compareCompaniesData();
+        await getUpdateCurrenciesFromApi();
         print("end updateSynchronizationData");
       } catch (e) {
         responseType = 2;
+        ToastWidget.getToastModel(e.toString(), context);
         print("$e catch");
       }
     } else {

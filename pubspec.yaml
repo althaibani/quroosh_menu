@@ -5,7 +5,7 @@ description: A new Flutter project.
 publish_to: 'none'
 
 
-version: 1.0.6
+version: 1.1.0
 
 environment:
   sdk: '>=2.16.0 <5.0.0'
@@ -26,7 +26,7 @@ dependencies:
   path: ^1.9.0
   intl: ^0.19.0
   rflutter_alert: ^2.0.7
-  flutter_animated_dialog: ^2.0.1
+  flutter_animated_dialog_updated:
   fluttertoast: ^8.2.8
   shared_preferences: ^2.2.3
   dio: ^5.4.3+1
@@ -48,7 +48,7 @@ dependencies:
   syncfusion_flutter_gauges: ^25.1.40
   url_launcher: ^6.2.4
   uuid: ^4.3.3
-  open_app_file:
+  open_file:
   flutter_custom_clippers: ^2.1.0
   animated_notch_bottom_bar: ^1.0.3
   card_swiper: ^3.0.1
@@ -71,11 +71,10 @@ dependencies:
   maxx_sunmi_printer: ^0.0.6
   flutter_esc_pos_network: ^1.0.2
   flutter_simple_bluetooth_printer: '0.1.4'
-  flutter_pos_printer_platform: '1.4.2'
   pretty_qr_code: ^3.3.0
   flutter_blue_plus: '1.20.7'
-  sql_conn: ^0.0.3
-  mysql_client: ^0.0.27
+  flutter_pos_printer_platform_image_3: ^1.2.4
+
 
 
 

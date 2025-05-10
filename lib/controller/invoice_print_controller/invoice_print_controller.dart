@@ -53,6 +53,7 @@ class InvoicePrintController with ChangeNotifier {
 
 
   getPrinters() async {
+    await _databaseHelper.retrieveAnySELECTItemFromDb("DELETE FROM pos_printing_stream WHERE rowid NOT IN ( SELECT MIN(rowid) FROM pos_printing_stream GROUP BY printerID );");
     secondPrintersList = await _databaseHelper.retrieveSecondPrintersFromDb('SELECT * FROM sma_printers,pos_printing_stream where sma_printers.id=pos_printing_stream.printerID and SecondPrinter =1 and allcategories=1');
     allSecondPrintersList = await _databaseHelper.retrieveSecondPrintersFromDb('SELECT * FROM sma_printers,pos_printing_stream where sma_printers.id=pos_printing_stream.printerID and SecondPrinter =1 and allcategories=0');
     printingStreamCategoriesList = await _databaseHelper.retrievePrintingStreamCategoriesFromDb('SELECT streamID,categoryID FROM pos_printing_stream a,pos_printing_stream_categories b where a.id =b.streamID and a.allcategories=0');

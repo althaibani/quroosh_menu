@@ -55,6 +55,12 @@ class RemoteDataSource implements RemoteDataSourceBase {
     required Map<String, dynamic> query,
     ProgressCallback? onReceiveProgress,
   }) async {
+    (dio.httpClientAdapter as DefaultHttpClientAdapter).onHttpClientCreate =
+        (HttpClient dioClient) {
+      dioClient.badCertificateCallback =
+      ((X509Certificate cert, String host, int port) => true);
+      return dioClient;
+    };
     var response = await dio.get(endPoint,
         queryParameters: query,onReceiveProgress:onReceiveProgress);
     log("resp>>${response.data}");
@@ -73,7 +79,14 @@ class RemoteDataSource implements RemoteDataSourceBase {
     required Object? data,
   }) async {
     try {
-    var response = await dio.post(endPoint, data: data, options: Options(headers:headers ),);
+      (dio.httpClientAdapter as DefaultHttpClientAdapter).onHttpClientCreate =
+          (HttpClient dioClient) {
+        dioClient.badCertificateCallback =
+        ((X509Certificate cert, String host, int port) => true);
+        return dioClient;
+      };
+
+      var response = await dio.post(endPoint, data: data, options: Options(headers:headers ),);
     if (response.statusCode == 200 || response.statusCode == 201) {
       return response;
     } else {

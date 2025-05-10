@@ -1254,6 +1254,7 @@ class CartController with ChangeNotifier {
       rRestTableList= await _databaseHelper.retrieveResturantTablesFromDb(allTable?'SELECT * FROM sma_resturant_tables':'SELECT * FROM sma_resturant_tables where dept ="${dept.id}"');
     }else{
       rRestTableList= await sqlServerDatabaseHelper.retrieveResturantTablesFromDb(allTable?'SELECT * FROM sma_resturant_tables':'SELECT * FROM sma_resturant_tables where dept =${dept.id}');
+      print("${rRestTableList.length} rRestTableList.length");
     }
     loading=false;
     }catch(e){

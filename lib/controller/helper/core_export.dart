@@ -5,8 +5,6 @@ export "package:quroosh_menu/controller/customer_controller/customer_controller.
 export "package:quroosh_menu/controller/cart_controller/cart_controller.dart";
 export "package:quroosh_menu/controller/order_controller/order_controller.dart";
 export "package:quroosh_menu/services/sql_server/sql_server.dart";
-export "package:quroosh_menu/services/sql_server/sql_server_2.dart";
-export "package:quroosh_menu/services/sql_server/sql_server_3.dart";
 export "package:quroosh_menu/controller/helper/date_converter.dart";
 export "package:quroosh_menu/controller/helper/network_checker.dart";
 export 'package:quroosh_menu/controller/helper/responsive_helper.dart';
@@ -22,8 +20,6 @@ export "package:quroosh_menu/controller/users_controller/user_login_controller.d
 export "package:quroosh_menu/model/api_constants.dart";
 export "package:quroosh_menu/model/database/database_helper.dart";
 export "package:quroosh_menu/model/database/sql_server_database_helper.dart";
-export "package:quroosh_menu/model/database/sql_server_database_helper_2.dart";
-export "package:quroosh_menu/model/database/sql_server_database_helper_3.dart";
 export "package:quroosh_menu/style/app_style.dart";
 export "package:quroosh_menu/model/t_keys.g.dart";
 export 'package:easy_localization/easy_localization.dart';

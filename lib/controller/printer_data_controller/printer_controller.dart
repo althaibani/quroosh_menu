@@ -33,39 +33,40 @@ class PrinterController with ChangeNotifier {
     DropDownModel(id: 1, name:LocaleKeys.wifi_printer.tr()),
     DropDownModel(id: 2, name:LocaleKeys.bluetooth_printer.tr()),
     DropDownModel(id: 3, name:LocaleKeys.sunmi_printer.tr()),
-    DropDownModel(id: 3, name:LocaleKeys.imin_printer.tr()),
+    DropDownModel(id: 4, name:LocaleKeys.imin_printer.tr()),
     DropDownModel(id: 5, name:"${LocaleKeys.bluetooth_printer.tr()} 2"),
   ];
   late DropDownModel printerTypeValue=printerTypeList.first;
-  double paperSize=19.0;
-  double paperWidth = 19*10;
+  double paperSize=35.0;
+  double paperWidth = 35*10;
   late double paperHeight = paperWidth/23;
   late double paperFontSize = paperWidth/9;
 
   Printers printers=Printers();
 
-  addNewPrinter()async{
-    if(printerNameController.text!=""){
-      var ipAddress;
-      if(printerTypeValue.id==2||printerTypeValue.id==5){
-        ipAddress=await _databaseHelper.insertToTableDB("pos_printing_bluetooth_device",bluetoothDevicePrint.toMap());
-      }else if(printerTypeValue.id==3){
+  addNewPrinter()async {
+    var ipAddress;
+    if (printerTypeValue.id == 2 || printerTypeValue.id == 5) {
+      ipAddress = await _databaseHelper.insertToTableDB(
+          "pos_printing_bluetooth_device", bluetoothDevicePrint.toMap());
+    } else if (printerTypeValue.id == 3) {
 
-      }else{
-        ipAddress=ipAddressController.text;
-      }
-      printers.title=printerNameController.text;
-      printers.type=printerTypeValue.name;
-      printers.ip_address=ipAddress;
-      printers.IsDefualt=0;
-      printers.SecondPrinter=1;
-      printers.profile=profileController.text;
-      printers.paper_size=paperSize;
-      print("${printers.SecondPrinter} printers.SecondPrinter");
-      print("${printers.IsDefualt} printers.IsDefualt");
-     int id= await _databaseHelper.insertToTableDB("sma_printers",printers.toMap());
-      printers.id=id;
-       await addNewPrintingStream();
+    } else {
+      ipAddress = ipAddressController.text;
+    }
+    printers.title = printerNameController.text;
+    printers.type = printerTypeValue.name;
+    printers.ip_address = ipAddress;
+    printers.IsDefualt = 0;
+    printers.SecondPrinter = 1;
+    printers.profile = profileController.text;
+    printers.paper_size = paperSize;
+    print("${printers.SecondPrinter} printers.SecondPrinter");
+    print("${printers.IsDefualt} printers.IsDefualt");
+    int id = await _databaseHelper.insertToTableDB("sma_printers", printers.toMap());
+    if(printers.id==null){
+      printers.id = id;
+      await addNewPrintingStream();
     }
   }
   setPaperSizes(va){
@@ -84,6 +85,12 @@ class PrinterController with ChangeNotifier {
 
   setPrinterTypeValue(DropDownModel downModel){
     printerTypeValue=downModel;
+    if(downModel.id==3||downModel.id==4){
+      setPaperSize(false);
+      setPaperSizes(19.0);
+    }else{
+      setPaperSizes(35.0);
+    }
     notifyListeners();
   }
 

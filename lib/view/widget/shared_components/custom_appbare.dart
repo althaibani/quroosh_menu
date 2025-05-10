@@ -104,7 +104,7 @@ appBarButtons({required BuildContext context,
               GlobalKey  dialogKey = GlobalKey();
               showProgress3(context,dialogKey);
               UpdateDataController update=UpdateDataController();
-              await update.updateSynchronizationData(appDataController).then((value) {
+              await update.updateSynchronizationData(appDataController,context).then((value) {
                 if(value==1){
                   ToastWidget.getToastModel(LocaleKeys.Synced.tr(), context);
                 }else if(value==3){

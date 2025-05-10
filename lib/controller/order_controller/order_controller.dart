@@ -207,8 +207,12 @@ class OrderController with ChangeNotifier {
     cartController.sales.orderStatus=value;
     notifyListeners();
   }
-  addOrder(AppDataController appDataController,CartController cartController,{bool order=false,bool orderUpdate=false})async{
-    await setSaleData(cartController,appDataController);
+  Future<bool> addOrder(AppDataController appDataController,
+      CartController cartController,BuildContext context,{bool order=false,
+        bool orderUpdate=false})async{
+    bool addNewOrder=true;
+    try{
+      await setSaleData(cartController,appDataController);
       if(orderUpdate) {
         cartController.sales.sale_status=cartController.invoiceStatueList[1].Ename;
         for(var item in cartController.saleItemsList){
@@ -242,6 +246,7 @@ class OrderController with ChangeNotifier {
           var start = DateConverter.dateToLocalStringOnly(DateTime.now());
           var sql="SELECT TOP 1 orderid FROM sma_orders WHERE CONVERT(DATE, date) BETWEEN  '$start' and  '$start'"
               "ORDER BY id DESC";
+          print("$sql sql");
           List<Sales> orderIdLast=await sqlServerDatabaseHelper.retrieveSalesFromDb(sql);
           cartController.sales.orderid=orderIdLast.isNotEmpty?int.parse(orderIdLast.first.orderid!=null?orderIdLast.first.orderid.toString():'0')+1:32;
           var item=await sqlServerDatabaseHelper.insertToOrdersDB(cartController.sales);
@@ -285,6 +290,17 @@ class OrderController with ChangeNotifier {
     if(appDataController.connectCashier.type==1){
       await _databaseHelper.insertTableDB("sma_order_items", ordersItemsList);
     }
+    }catch(e){
+      print("$e cartController.sales.reference_no");
+      print("$orderUpdate .sales.reference_no");
+      if(!orderUpdate){
+        cartController.sales.reference_no=null;
+      }
+      addNewOrder=false;
+      ToastWidget.getToastModel(e.toString(), context);
+    }
+    notifyListeners();
+    return addNewOrder;
   }
 
   setSaleData(CartController cartController,AppDataController appDataController){

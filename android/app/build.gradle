@@ -46,8 +46,8 @@ android {
         applicationId "com.arkanpro.quroosh_menu"
         minSdkVersion 21
         targetSdkVersion flutter.targetSdkVersion
-        versionCode 26
-        versionName '1.0.6'
+        versionCode 36
+        versionName '1.1.0'
     }
     signingConfigs {
         release {

@@ -4,7 +4,7 @@ import 'package:quroosh_menu/view/screen/products_screen/widget/promo_item.dart'
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animated_dialog/flutter_animated_dialog.dart';
+import 'package:flutter_animated_dialog_updated/flutter_animated_dialog.dart';
 import 'package:provider/provider.dart';
 import '../../../../model/database/database_model/units.dart';
 import '../../../../responsive_layout.dart';

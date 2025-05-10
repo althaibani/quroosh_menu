@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:quroosh_menu/controller/app_information_controller/app_data_controller.dart';
 import 'package:quroosh_menu/controller/helper/core_export.dart';
+import 'package:quroosh_menu/controller/invoice_print_controller/invoice_print_controller.dart';
 import 'package:quroosh_menu/controller/printer_data_controller/printer_controller.dart';
 import 'package:quroosh_menu/view/screen/settings_screen/widget/components/component_widget.dart';
 import '../../../../../responsive_layout.dart';
@@ -16,6 +17,7 @@ class PrinterListDefinitions extends StatelessWidget {
   PrinterListDefinitions({Key? key});
   late AppDataController appDataController;
   late PrinterController printerConnector;
+  late InvoicePrintController invoicePrintController;
   late Size size;
   late bool isOrientation;
 
@@ -24,6 +26,7 @@ class PrinterListDefinitions extends StatelessWidget {
     size = MediaQuery.of(context).size;
     printerConnector = Provider.of(context);
     appDataController = Provider.of(context);
+    invoicePrintController = Provider.of(context);
     isOrientation = MediaQuery.of(context).orientation == Orientation.landscape;
     return ResponsiveLayout(
         mobileBody: mobileBody(context), tabletBody: tabletBody(context));
@@ -163,9 +166,8 @@ class PrinterListDefinitions extends StatelessWidget {
                                 children: [
                                   InkWell(
                                       onTap: () async {
-                                        printerConnector.deletePrinting(
-                                            printerConnector
-                                                .printersList[index]);
+                                        await printerConnector.deletePrinting(printerConnector.printersList[index]);
+                                        invoicePrintController.getPrinters();
                                       },
                                       child: Container(
                                         decoration: BoxDecoration(

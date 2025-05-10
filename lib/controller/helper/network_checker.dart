@@ -26,7 +26,12 @@ class NetworkCheckerImplement implements NetworkChecker {
       }
     }catch(e){
       print(e);
-      wifiIP='';
+     bool v= await NetworkCheckerImplement().isConnected;
+      if(v){
+        wifiIP='afadf';
+      }else{
+        wifiIP='';
+      }
     }
     return wifiIP.arabicToEnglishNumbers();
   }

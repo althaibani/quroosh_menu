@@ -1,7 +1,7 @@
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animated_dialog/flutter_animated_dialog.dart';
+import 'package:flutter_animated_dialog_updated/flutter_animated_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:quroosh_menu/root/root_management.dart';
 
@@ -91,7 +91,6 @@ doneDialogPop({int type=1}) async{
   return showAnimatedDialog(
     context: context!,
     barrierDismissible: true,
-    barrierColor: Colors.transparent,
     builder: (BuildContext context) {
       return Dialog(
           backgroundColor: Colors.transparent,

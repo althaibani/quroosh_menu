@@ -1,6 +1,6 @@
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:quroosh_menu/root/root_management.dart';
-import 'package:flutter_animated_dialog/flutter_animated_dialog.dart';
+import 'package:flutter_animated_dialog_updated/flutter_animated_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 import 'package:flutter/material.dart';
