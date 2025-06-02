@@ -5,7 +5,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:quroosh_menu/view/screen/settings_screen/printer_widget/printer_list.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:workmanager/workmanager.dart';
 import '../../model/database/database_helper.dart';
 import '../../model/database/database_model/Printers.dart';
 import '../../model/database/database_model/api_keys.dart';
@@ -28,7 +27,7 @@ class AppDataController with ChangeNotifier {
   final TextEditingController ipAddressController = TextEditingController();
   ConnectCashier connectCashier=ConnectCashier(databaseName: 'olivetest');
   String timeString='';
-  String appVersion='V1.1.0';
+  String appVersion='V1.1.1';
   String? specificVersions;
   Payments paymentsVisa=Payments();
   ResturantTables resturantTables=ResturantTables();
@@ -633,14 +632,7 @@ class AppDataController with ChangeNotifier {
       syncDuration="${syncDurationNum.name} ${LocaleKeys.Month.tr()}";
     }
     if(!Platform.isWindows){
-      await Workmanager().cancelByUniqueName(rescheduledTaskKey);
-      await Workmanager().registerPeriodicTask(
-        rescheduledTaskKey,
-        rescheduledTaskKey,
-        frequency:  duration,
-        initialDelay: const Duration(minutes: 1),
-        constraints: Constraints(networkType: NetworkType.connected),
-      );
+
     }
     sharedPreferences.setString("SyncDuration", syncDuration!);
     notifyListeners();

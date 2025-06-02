@@ -120,11 +120,7 @@ class OrderDetails extends StatelessWidget {
                 decoration: BoxDecoration(color: Theme.of(context).cardColor,
                 ),
                 child:DottedBorder(
-                    color: Colors.grey,//color of dotted/dash line
-                    borderType : BorderType.RRect,
-                    strokeWidth: 2, //thickness of dash/dots
-                    dashPattern: [11,4],
-                    radius: Radius.circular(20),
+
                     //dash patterns, orderController.paperFontSize is dash width, 6 is space width
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,

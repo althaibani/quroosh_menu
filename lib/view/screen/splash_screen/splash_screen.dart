@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -85,7 +87,13 @@ class _SplashScreenState extends State<SplashScreen> {
   }
   inetSqlSever()async{
     SqlServerController serverController=Provider.of(context, listen: false);
-    serverController.connectToServer(appDataController);
+    if(Platform.isAndroid){
+      serverController.connectToServerIos(appDataController);
+
+    }else{
+      serverController.connectToServerIos(appDataController);
+    }
+    //serverController.connectToServer(appDataController);
   }
   @override
   void dispose() {

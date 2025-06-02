@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.arkanpro.arkan_cpe_beta">
+    package="com.arkanpro.quroosh_menu">
     <application
         android:label="Quroosh Menu"
         android:icon="@mipmap/home"

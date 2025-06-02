@@ -19,7 +19,6 @@ import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:workmanager/workmanager.dart';
 import 'controller/helper/core_export.dart';
 import 'controller/invoice_print_controller/invoice_print_controller.dart';
 import 'services/remoteData/remote_data_source.dart';
@@ -42,12 +41,12 @@ void main() async{
   }else{
     HttpOverrides.global = new MyHttpOverrides();
     await _databaseHelper.initializeRestaurantDb();
-    await Workmanager().initialize(
-      callbackDispatcher,
-      isInDebugMode: false,
-    );
+    //await Workmanager().initialize(
+      //callbackDispatcher,
+    //  isInDebugMode: false,
+  //  );
     await SystemChrome.setPreferredOrientations([]);
-    await Workmanager().cancelAll();
+//    await Workmanager().cancelAll();
   }
   SharedPreferences preferences = await SharedPreferences.getInstance();
 //  List categoriesList1 = await _databaseHelper.retrieveAnySELECTItemFromDb("DELETE FROM sma_coupons_code"

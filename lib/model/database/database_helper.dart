@@ -2886,6 +2886,7 @@ CREATE TABLE IF NOT EXISTS `sma_coupons_products` (
   }
 
   Future<void> createDatabaseBackup() async {
+    try{
     final databasesPath = await getDatabasesPath();
     final originalDatabasePath = path.join(databasesPath, 'arkan_waiter.db');
     final timeStamp = DateFormat("yyyy-MM-dd HH:mm:ss", 'en').format(DateTime.now()).toString();
@@ -2895,6 +2896,9 @@ CREATE TABLE IF NOT EXISTS `sma_coupons_products` (
     await Directory(backupFolderPath).create(recursive: true);
     final backupFilePath = path.join(backupFolderPath, backupFileName);
     await File(originalDatabasePath).copy(backupFilePath);
+    }catch(e){
+
+    }
     print("backupDatabase سريع عمل ");
   }
 

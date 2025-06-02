@@ -7,7 +7,7 @@ class  SaleItems {
  ,comment,gst,cgst,sgst,igst,warehouse_code,tempPRoductCode,promo_free,category_name;
  var image,taxRate, rate,totalQuantity,totalQuantityAll,promo_type,
      width,area,length,new_order_item,isTobacco,
-     operationValue,tax_method,unit_name,second_name,variants_name,itemPctDis,promo_percentageOff,buy_quantity,get_quantity;
+     operationValue,tax_method,unit_name,second_name,variants_name,itemPctDis,promo_percentageOff,buy_quantity,get_quantity,price;
  bool free_promo=false;
  bool isPromo=false;
 
@@ -325,7 +325,7 @@ class  SaleItems {
      "product_code": product_code,
      "product_id": product_id,
      "product_type": product_type,
-     "product_name": product_name,
+     "product_name": "$product_name${variants_name!=null?'-':""}${variants_name??""}",
      "option_id": option_id,
      "net_unit_price": net_unit_price,
      "unit_price": uPrice??net_unit_price,

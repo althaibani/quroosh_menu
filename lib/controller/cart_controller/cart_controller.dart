@@ -117,7 +117,9 @@ class CartController with ChangeNotifier {
         unitsList = await _databaseHelper.retrieveAllUnitsFromDb('SELECT * FROM sma_units WHERE  id = ${item.unit ?? 0}');
         productVariantsList = promo?[]:await _databaseHelper.retrieveProductVariantsFromDb('SELECT * FROM sma_product_variants where product_id="${item.id}"');
         productVariants=productVariantsList.isNotEmpty?productVariantsList.first:ProductVariants();
-        item.price=productVariants.price ?? item.price;
+        saleItem.price=item.price;
+        item.price=productVariants.price!=null?NumberConverter.convertPriceDoublePost3(productVariants.price)
+            +NumberConverter.convertPriceDoublePost3(item.price):item.price;
         List<Units> saleUnitsList = item.sale_unit.toString()==item.sale_unit.toString()?[]:await _databaseHelper.retrieveAllUnitsFromDb('SELECT * FROM sma_units WHERE  id = ${item.sale_unit ?? 0}');
         saleUnitsList.isNotEmpty ? unitsList.add(saleUnitsList.first) : unitsList;
         productsPriceGroup = promo?[]:await _databaseHelper.retrieveAllProductPricesFromDb('SELECT * FROM sma_product_prices WHERE  product_id="${item.id}" and price_group_id ="${customerValue.price_group_id??0}" ');
@@ -514,7 +516,7 @@ class CartController with ChangeNotifier {
   }
 
   setProductVariantsPrice({double? updatePrice}){
-    double unitPrice = updatePrice ?? double.parse(productVariants.price.toString());
+    double unitPrice = updatePrice ?? NumberConverter.convertPriceDoublePost3(productVariants.price)+ NumberConverter.convertPriceDoublePost3(saleItem.price);
     double netUnitPrice = ((unitPrice)/(100+saleItem.rate))*100;
     double itemTax;
     if(saleItem.tax_method==0) {

@@ -10,6 +10,7 @@
 #include <file_selector_windows/file_selector_windows.h>
 #include <flutter_pos_printer_platform_image_3/flutter_pos_printer_platform_plugin.h>
 #include <maxx_sunmi_printer/maxx_sunmi_printer_plugin.h>
+#include <mssql_connection/mssql_connection_plugin_c_api.h>
 #include <url_launcher_windows/url_launcher_windows.h>
 
 void RegisterPlugins(flutter::PluginRegistry* registry) {
@@ -21,6 +22,8 @@ void RegisterPlugins(flutter::PluginRegistry* registry) {
       registry->GetRegistrarForPlugin("FlutterPosPrinterPlatformPlugin"));
   MaxxSunmiPrinterPluginRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("MaxxSunmiPrinterPlugin"));
+  MssqlConnectionPluginCApiRegisterWithRegistrar(
+      registry->GetRegistrarForPlugin("MssqlConnectionPluginCApi"));
   UrlLauncherWindowsRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("UrlLauncherWindows"));
 }

@@ -429,7 +429,7 @@ class DatabaseSyncController with ChangeNotifier {
 
   deleteTables()async{
     List tables=[];
-    if(!Platform.isWindows){
+    if(Platform.isAndroid){
       await _databaseHelper.createDatabaseBackup();
     }
     tables.add("sma_variants");

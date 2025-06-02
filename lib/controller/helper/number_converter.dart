@@ -25,6 +25,15 @@ class NumberConverter {
   static double convertPriceDoublePost(var number) {
    return number!=""&&number!=null&&number!=0?double.parse(double.parse(number.toString()).abs().toStringAsFixed(2)):0.00;
   }
+  static double convertPriceDoublePost3(var number) {
+    try{
+      return number!=""&&number!=null&&number!=0?
+      double.parse(double.parse(number.toString()).toStringAsFixed(2)):0;
+    }catch(e){
+      return 0;
+    }
+  }
+
   static String genUuid() {
     var random = Random();
     var randomNumber = random.nextInt(99999999).toString().padLeft(6, '0');
