@@ -114,7 +114,7 @@ LIMIT 15;
     notifyListeners();
   }
 
-  fetchProductsData(AppDataController appDataController,paraOffset,categei,{bool isFavorite=false,bool allProducts=false}) async {
+  fetchProductsData(AppDataController appDataController,paraOffset,categei,{bool isFavorite=false,bool allProducts=false,bool isSub=false}) async {
     loadingP = true;
     List<Products> products = await _databaseHelper.retrieveAllProductsFromDb(isFavorite?
     'SELECT DISTINCT a.* FROM sma_products a,sma_warehouses_products b '
@@ -129,8 +129,10 @@ LIMIT 15;
         ' AND c.warehouse_id = "${appDataController.appData.warehouseId}"'
         ' ORDER BY a.id'
         ' LIMIT 100 OFFSET $paraOffset;':
-        'SELECT DISTINCT a.* FROM sma_products a, sma_warehouses_products b WHERE a.code = b.code AND a.hide_pos = 0 AND   b.warehouse_id = "${appDataController.appData.warehouseId}" AND category_id = "$categei" LIMIT 100 OFFSET $paraOffset;'
-            //'SELECT  a.* FROM sma_products a,sma_warehouses_products b WHERE a.id=b.product_id and a.hide_pos=0 and b.warehouse_id="${appDataController.appData.warehouseId}"  and category_id = "$categei" LIMIT 100 OFFSET $paraOffset;'
+
+        !isSub?'SELECT DISTINCT a.* FROM sma_products a, sma_warehouses_products b WHERE a.code = b.code AND a.hide_pos = 0 AND   b.warehouse_id = "${appDataController.appData.warehouseId}" AND category_id = "$categei" LIMIT 100 OFFSET $paraOffset;'
+            :'SELECT DISTINCT a.* FROM sma_products a, sma_warehouses_products b WHERE a.code = b.code AND a.hide_pos = 0 AND   b.warehouse_id = "${appDataController.appData.warehouseId}" AND subcategory_id = "$categei" LIMIT 100 OFFSET $paraOffset;'
+      //'SELECT  a.* FROM sma_products a,sma_warehouses_products b WHERE a.id=b.product_id and a.hide_pos=0 and b.warehouse_id="${appDataController.appData.warehouseId}"  and category_id = "$categei" LIMIT 100 OFFSET $paraOffset;'
     );
     _productsList=_productsList+products;
     productsListFilter=_productsList;
@@ -178,7 +180,6 @@ LIMIT 15;
     if(!inProduct){await fetchProductsData(appDataController,offsetP,categoriesList.isNotEmpty?categoriesList.first.id:0,allProducts: allProducts,isFavorite:isFavorite);}else{
       categories=categoriesList.isNotEmpty?categoriesList.first:Categories();
     }
-    categoriesList.insert(0, Categories(name: "الاكثر مبيعا",id:0));
     _categoriesList=categoriesList;
     notifyListeners();
   }

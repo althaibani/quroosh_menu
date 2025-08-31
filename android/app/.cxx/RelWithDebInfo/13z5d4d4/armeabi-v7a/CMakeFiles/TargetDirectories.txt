@@ -1,0 +1,2 @@
+D:/Companies_App/Arkan/Arkan_Waiter/quroosh_menu/android/app/.cxx/RelWithDebInfo/13z5d4d4/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/Companies_App/Arkan/Arkan_Waiter/quroosh_menu/android/app/.cxx/RelWithDebInfo/13z5d4d4/armeabi-v7a/CMakeFiles/rebuild_cache.dir

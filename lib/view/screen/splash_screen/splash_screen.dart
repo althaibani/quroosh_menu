@@ -88,8 +88,7 @@ class _SplashScreenState extends State<SplashScreen> {
   inetSqlSever()async{
     SqlServerController serverController=Provider.of(context, listen: false);
     if(Platform.isAndroid){
-      serverController.connectToServerIos(appDataController);
-
+      serverController.connectToServer(appDataController);
     }else{
       serverController.connectToServerIos(appDataController);
     }

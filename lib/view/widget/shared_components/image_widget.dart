@@ -24,7 +24,6 @@ class customImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return type==1?SizedBox(
         width: width,
         height: height,

@@ -135,7 +135,7 @@ class categoriesScreen extends State<CategoriesScreen> {
                                         value, appDataController);
                                   },
                                   controller: productsController.filterController,
-                                  width: size.width / 1.4,
+                                  width: size.width / 1.5,
                                 ),
                               ],
                             ),
@@ -149,7 +149,7 @@ class categoriesScreen extends State<CategoriesScreen> {
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                       crossAxisCount: isOrientation?4:3,
                                       mainAxisSpacing: size.height * 0.01,
-                                      childAspectRatio: isOrientation?size.width / (size.height / 0.8):size.width / (size.height / 1.2),
+                                      childAspectRatio: isOrientation?size.width / (size.height / 0.8):size.width / (size.height / 1.15),
                                       crossAxisSpacing: size.width * 0.03),
                                   itemBuilder: (context, index) {
                                     if (index == productsController.supCategoriesList.length+1) {
@@ -170,7 +170,7 @@ class categoriesScreen extends State<CategoriesScreen> {
                                       onTapCallback: () async{
                                         productsController.setIndexColorsTab(1);
                                         await productsController.setSupCategories(productsController.supCategoriesList[index]);
-                                        productsController.fetchProductsData(appDataController,productsController.offsetP,productsController.supCategories.id);
+                                        productsController.fetchProductsData(appDataController,productsController.offsetP,productsController.supCategories.id,isSub:true);
                                         context.go('/MenuScreen/CategoriesScreen/ProductsScreen');
                                       },
                                     );

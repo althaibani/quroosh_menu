@@ -74,7 +74,7 @@ class productsScreen extends State<ProductsScreen> {
                               value, appDataController);
                         },
                         controller: productsController.filterController,
-                        width: size.width / 1.4,
+                        width: size.width / 1.5,
                       ),
                     ],
                   ),

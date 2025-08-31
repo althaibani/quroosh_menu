@@ -57,53 +57,53 @@ class menuScreen extends State<MenuScreen> {
       backgroundColor: AppColors.whiteApp,
       appBar: customAooBare(context:context,title:'',hideIcon: true,onTap:()async{
       },toolbarHeight:60,child:Expanded(flex: 2,child:Row(
-    children: [
-      Stack(
         children: [
-          Padding(padding: EdgeInsets.all(5),
-          child: CircularPercentIndicator(
-            radius: 25,
-            lineWidth: 2.0,
-            percent: 0.3,
-            center: Card(
-                margin: EdgeInsets.zero,
-                elevation: 8,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(100),
-                ),
-                child: customImageWidget(image:
-                appDataController.appData.logoImageUrl.toString(),
-                  width:  45, height:  45,type: 1,radius:100,)
-            ),
-            circularStrokeCap: CircularStrokeCap.round,
-            backgroundColor: AppColors.purpleColor2.withOpacity(0.2),
-            progressColor: AppColors.purpleColor1.withOpacity(0.4),
-          ),),
-          Positioned(
-              left: 0,
-              child:
-              Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
-                  color: appDataController.connectCashier.type==1?serverSocket.isConnected?
-                  AppColors.greenColor:AppColors.red:sqlServerController.isConnected?
-                  AppColors.greenColor:AppColors.red,
-                ),
-              )
+          Stack(
+            children: [
+              Padding(padding: EdgeInsets.all(5),
+                child: CircularPercentIndicator(
+                  radius: 25,
+                  lineWidth: 2.0,
+                  percent: 0.3,
+                  center: Card(
+                      margin: EdgeInsets.zero,
+                      elevation: 8,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                      child: customImageWidget(image:
+                      appDataController.appData.logoImageUrl.toString(),
+                        width:  45, height:  45,type: 1,radius:100,)
+                  ),
+                  circularStrokeCap: CircularStrokeCap.round,
+                  backgroundColor: AppColors.purpleColor2.withOpacity(0.2),
+                  progressColor: AppColors.purpleColor1.withOpacity(0.4),
+                ),),
+              Positioned(
+                  left: 0,
+                  child:
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(100),
+                      color: appDataController.connectCashier.type==1?serverSocket.isConnected?
+                      AppColors.greenColor:AppColors.red:sqlServerController.isConnected?
+                      AppColors.greenColor:AppColors.red,
+                    ),
+                  )
+              ),
+            ],
+          ),
+          SizedBox(width: 5,),
+          ARText(title: appDataController.connectCashier.type==1?serverSocket.isConnected?"متصل":"غير متصل":sqlServerController.isConnected?"متصل":"غير متصل",
+            size: PSize.medium,
+            fontColor:appDataController.connectCashier.type==1?serverSocket.isConnected?
+            AppColors.greenColor:AppColors.red:sqlServerController.isConnected?
+            AppColors.greenColor:AppColors.red,
           ),
         ],
-      ),
-      SizedBox(width: 5,),
-      ARText(title: appDataController.connectCashier.type==1?serverSocket.isConnected?"متصل":"غير متصل":sqlServerController.isConnected?"متصل":"غير متصل",
-          size: PSize.medium,
-        fontColor:appDataController.connectCashier.type==1?serverSocket.isConnected?
-        AppColors.greenColor:AppColors.red:sqlServerController.isConnected?
-        AppColors.greenColor:AppColors.red,
-      ),
-    ],
-    ) )),
+      ) )),
       body: Stack(
         children: [
           Column(

@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:path/path.dart';
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -158,8 +157,7 @@ class CashierSettingsWidget extends StatelessWidget {
                 if (!sqlServerController.isConnected) {
                   if (await NetworkCheckerImplement().getLocalIPAddress()!='') {
                     if(Platform.isAndroid){
-                      sqlServerController.connectToServerIos(appDataController);
-
+                      sqlServerController.connectToServer(appDataController);
                     }else{
                       sqlServerController.connectToServerIos(appDataController);
                     }

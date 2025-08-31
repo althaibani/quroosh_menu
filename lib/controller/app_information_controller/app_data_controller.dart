@@ -27,7 +27,7 @@ class AppDataController with ChangeNotifier {
   final TextEditingController ipAddressController = TextEditingController();
   ConnectCashier connectCashier=ConnectCashier(databaseName: 'olivetest');
   String timeString='';
-  String appVersion='V1.1.1';
+  String appVersion='V1.1.3';
   String? specificVersions;
   Payments paymentsVisa=Payments();
   ResturantTables resturantTables=ResturantTables();

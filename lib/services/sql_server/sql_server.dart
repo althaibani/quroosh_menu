@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-import 'package:mysql_client/mysql_client.dart';
+import 'package:mysql_client_plus/mysql_client_plus.dart';
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:quroosh_menu/model/database/database_model/sales.dart';
 import 'package:quroosh_menu/model/database/database_model/server_message_data.dart';
@@ -22,16 +22,12 @@ class SqlServerController with ChangeNotifier {
   MssqlConnection sqlConnection = MssqlConnection.getInstance();
   late MySQLConnection mySQLConnection;
   Future<bool> getConnect(AppDataController appDataController)async{
-    if(!Platform.isAndroid){
+    if(Platform.isAndroid){
       sqlConnection = MssqlConnection.getInstance();
-      print("${sqlConnection.isConnected} sqlConnection.isConnected");
       await connectToServer(appDataController);
       sqlConnection = MssqlConnection.getInstance();
-      print("${sqlConnection.isConnected} sqlConnection.isConnected");
     }else{
-      print("${mySQLConnection.connected} mySQLConnection.connected");
       await connectToServerIos(appDataController);
-      print("${mySQLConnection.connected} mySQLConnection.connected");
     }
     return isConnected;
   }
@@ -65,35 +61,17 @@ class SqlServerController with ChangeNotifier {
   }
   Future<void> connectToServerIos(AppDataController appDataController) async {
     try{
-      mySQLConnection = await MySQLConnection.createConnection(
+      mySQLConnection= await MySQLConnection.createConnection(
           host:appDataController.connectCashier.ipAddress.toString(),
-          port: appDataController.connectCashier.port.toInt(),
+          port: appDataController.connectCashier.port,
           databaseName: appDataController.connectCashier.databaseName.toString(),
           userName: appDataController.connectCashier.userName.toString(),
           password: appDataController.connectCashier.password.toString()
       );
-      final pool = MySQLConnectionPool(
-        host:appDataController.connectCashier.ipAddress.toString(),
-        port: appDataController.connectCashier.port.toInt(),
-        databaseName: appDataController.connectCashier.databaseName.toString(),
-        userName: appDataController.connectCashier.userName.toString(),
-        password: appDataController.connectCashier.password.toString(),
-        maxConnections: 10,
-      );
-      print("${pool.port} pool.port");
-      print("${mySQLConnection.connected} isConnected");
-      await mySQLConnection.connect(timeoutMs: 10).then((value) {
-        print("${mySQLConnection.connected} isConnected");
-        if (mySQLConnection.connected) {
-          //        toastMessage("Connection Established", color: Colors.green);
-          isConnected=mySQLConnection.connected;
-          print("$isConnected isConnected ");
-        } else {
-          print("$isConnected isConnected value");
-//          toastMessage("Connection Failed", color: Colors.redAccent);
-          isConnected=false;
-        }
+      await mySQLConnection.connect().then((onValue){
+        isConnected=true;
       });
+      print("${appDataController.connectCashier.toMap()} value");
     }catch(e){
       print("$e no Connected");
       connecting=false;

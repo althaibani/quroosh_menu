@@ -548,7 +548,6 @@ class UpdateDataController {
             "api-key": apiKey,
             "warehouse_code": warehouseCode,
             "limit": getTotal?"1":"500",
-            'user_id':userId,
             "start": start,
           },
         ).then((value) async {

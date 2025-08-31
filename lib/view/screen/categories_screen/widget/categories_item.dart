@@ -53,7 +53,7 @@ class CategoriesItemWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Expanded(flex:7,child: Container(
+                Expanded(flex:8,child: Container(
                   decoration: BoxDecoration(
                     color: AppColors.purpleColor3,
                     borderRadius: BorderRadius.circular(0),
@@ -61,9 +61,9 @@ class CategoriesItemWidget extends StatelessWidget {
                   margin: EdgeInsets.all(10),
                   padding: EdgeInsets.all(15),
                   child: customImageWidget(image: image!="null"? image:'assets/image_use/cat.png',type: image!="null"?1:2,radius: 0,
-                      width: double.infinity,height: size.height*0.1,colors: AppColors.white,),
+                      width: double.infinity,height: size.height*0.1,colors: image!="null"?null:AppColors.white,),
                 )),
-                Expanded(flex:2,child:Container(
+                Expanded(flex:3,child:Container(
                   decoration: BoxDecoration(
                     color: AppColors.purpleColor3,
                     borderRadius: BorderRadius.only(

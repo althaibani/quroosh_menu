@@ -32,10 +32,10 @@ class homeScreen extends State<HomeScreen> {
     );
     if(index==2){
       print("$index index");
-        ServerSocket serverSocket = Provider.of(context,listen: false);
-        CartController cartController = Provider.of(context,listen: false);
-        AppDataController appDataController=Provider.of(context,listen: false);
-        cartController.getDept(appDataController,serverSocket);
+      ServerSocket serverSocket = Provider.of(context,listen: false);
+      CartController cartController = Provider.of(context,listen: false);
+      AppDataController appDataController=Provider.of(context,listen: false);
+      cartController.getDept(appDataController,serverSocket);
     }
   }
 

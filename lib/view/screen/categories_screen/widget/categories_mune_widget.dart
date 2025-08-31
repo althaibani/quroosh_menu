@@ -66,8 +66,12 @@ class CategoriesMenuWidget extends StatelessWidget {
                   print("$currentPath currentPath");
                   if(currentPath=='/MenuScreen/CategoriesScreen/ProductDetailsScreen'){
                     context.go('/MenuScreen/CategoriesScreen');
+                  }else if(currentPath=='/MenuScreen/CategoriesScreen/ProductsScreen/ProductDetailsScreen'&&productsController.supCategoriesList.isNotEmpty){
+                    context.go('/MenuScreen/CategoriesScreen');
                   }else if(currentPath=='/MenuScreen/CategoriesScreen/ProductsScreen/ProductDetailsScreen'){
                     context.go('/MenuScreen/CategoriesScreen/ProductsScreen');
+                  }else if(currentPath=='/MenuScreen/CategoriesScreen/ProductsScreen'&&productsController.supCategoriesList.isNotEmpty){
+                    context.go('/MenuScreen/CategoriesScreen');
                   }
 
                 },),

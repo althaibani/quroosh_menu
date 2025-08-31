@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-import 'package:mysql_client/mysql_client.dart';
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:mssql_connection/mssql_connection.dart';
 import 'database_model/dept.dart';
@@ -12,24 +11,10 @@ import 'database_model/sales.dart';
 
 class SqlServerDatabaseHelper {
   final sqlConnection = MssqlConnection.getInstance();
-  final mySQLConnection= MySQLConnection;
-  static MySQLConnection? _mySQLConnection;
 
-  Future<MySQLConnection> get database async {
-    _mySQLConnection!.connect();
-    print("${_mySQLConnection!.connected} _database.isOpen");
-    return _mySQLConnection!;
-  }
   Future<List<Sales>> retrieveSalesFromDb(query) async {
     var result ;
-    if(!Platform.isAndroid){
-      result= await sqlConnection.getData(query);
-    }else{
-      MySQLConnection db=await database;
-      IResultSet results=await db.execute(query);
-      result=results.rows;
-      print("${results.rows} results.rows");
-    }
+    result= await sqlConnection.getData(query);
     var tableMap = await jsonDecode(result);
     return List.generate(tableMap.length, (index) {
       log("${tableMap[index].toString()} tableMap[index].toString()");
