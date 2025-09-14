@@ -130,7 +130,7 @@ class OrderCardWidget extends StatelessWidget {
                   child: Container(
                       width: 55,
                       height: 55,
-                      child:ARText(title: sale.serverOrderId!=null?sale.serverOrderId.toString():sale.id.toString(),
+                      child:ARText(title: sale.orderid!=null?sale.orderid.toString():sale.id.toString(),
                         size: PSize.medium,
                         mainAxisAlignment:MainAxisAlignment.center,
                         fontColor: AppColors.purpleColor1,

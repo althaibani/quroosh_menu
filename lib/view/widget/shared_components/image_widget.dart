@@ -37,6 +37,10 @@ class customImageWidget extends StatelessWidget {
               errorWidget: (context, url, error) => imageSizedBox(context),
               imageUrl: image,
               color: colors,
+              useOldImageOnUrlChange: true,
+              httpHeaders: const {
+                'Access-Control-Allow-Origin': '*',
+              },
               colorBlendMode: colorBlendMode,
               fit: fit,
             ),)):
@@ -98,6 +102,10 @@ class productsImageWidget extends StatelessWidget {
               placeholder: (context, url) => imageSizedBox(),
               errorWidget: (context, url, error) => imageSizedBox(),
               imageUrl: image,
+              useOldImageOnUrlChange: true,
+              httpHeaders: const {
+                'Access-Control-Allow-Origin': '*',
+              },
               fit: fit,
             )
         )

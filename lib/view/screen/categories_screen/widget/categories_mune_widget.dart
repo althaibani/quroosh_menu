@@ -54,14 +54,9 @@ class CategoriesMenuWidget extends StatelessWidget {
                 selectionType: 1,
                 data: productsController.categoriesList,
                 onSelected: (index, value) async{
-                  if(index==0){
-                    await productsController.setDataCategories(value);
-                    await productsController.getBestSeller(cartController);
-                  }else{
-                    await productsController.setDataCategories(value);
-                    productsController.fetchProductsData(appDataController,productsController.offsetP,productsController.categories.id);
-                    await productsController.setSupCategoriesList(value);
-                  }
+                  await productsController.setDataCategories(value);
+                  productsController.fetchProductsData(appDataController,productsController.offsetP,productsController.categories.id);
+                  await productsController.setSupCategoriesList(value);
                   final currentPath = GoRouter.of(context).routeInformationProvider.value.uri.path;
                   print("$currentPath currentPath");
                   if(currentPath=='/MenuScreen/CategoriesScreen/ProductDetailsScreen'){

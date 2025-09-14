@@ -51,6 +51,10 @@ class PrintInvoiceTestWidget  extends StatelessWidget {
                             )
                         );
                       },
+                      useOldImageOnUrlChange: true,
+                      httpHeaders: const {
+                        'Access-Control-Allow-Origin': '*',
+                      },
                       errorWidget: (context,url, error,){
                         return Container(
                             height: invoiceController.paperHeight*1.4,

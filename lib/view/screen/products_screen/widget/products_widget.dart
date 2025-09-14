@@ -23,10 +23,10 @@ class productsWidget extends State<ProductsWidget>{
         productsController=Provider.of(context,listen: false);
         AppDataController appDataController=Provider.of(context,listen: false);
         productsScroll.addListener(() async {
-          if (productsScroll.position.maxScrollExtent ==
-              productsScroll.position.pixels) {
+          if (productsScroll.position.maxScrollExtent == productsScroll.position.pixels) {
+            if(productsController.productsList.length>=100){
             productsController.fetchProductsData(appDataController,productsController.offsetP,productsController.categories.id,allProducts: widget.allProducts);
-          }
+          }}
         });
       });
   }

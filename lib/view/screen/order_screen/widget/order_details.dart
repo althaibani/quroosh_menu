@@ -69,7 +69,7 @@ class OrderDetails extends StatelessWidget {
                       Padding(padding: EdgeInsets.symmetric(vertical: size.height*0.003),
                           child: ARText(title: LocaleKeys.order_data.tr(), size: PSize.medium,fontColor: AppColors.secondlyColor,)),
                       Padding(padding: EdgeInsets.symmetric(vertical: size.height*0.003),
-                          child: ARText(title: "${LocaleKeys.order_number.tr()} # ${order.serverOrderId!=null?order.serverOrderId.toString():order.id!=null?order.id.toString():""}", size: PSize.medium,fontColor: AppColors.purpleColor,)),
+                          child: ARText(title: "${LocaleKeys.order_number.tr()} # ${order.orderid!=null?order.orderid.toString():order.id!=null?order.id.toString():""}", size: PSize.medium,fontColor: AppColors.purpleColor,)),
                       Padding(padding: EdgeInsets.symmetric(vertical: size.height*0.003),
                           child: ARText(title: DateConverter.dateToDateAndTime(order.date), size: PSize.medium,fontColor: AppColors.purpleColor,)),
                       Padding(padding: EdgeInsets.symmetric(vertical: size.height*0.003),

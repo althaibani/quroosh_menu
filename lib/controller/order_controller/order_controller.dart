@@ -248,7 +248,7 @@ class OrderController with ChangeNotifier {
               "ORDER BY id DESC";
           print("$sql sql");
           List<Sales> orderIdLast=await sqlServerDatabaseHelper.retrieveSalesFromDb(sql);
-          cartController.sales.orderid=orderIdLast.isNotEmpty?int.parse(orderIdLast.first.orderid!=null?orderIdLast.first.orderid.toString():'0')+1:32;
+          cartController.sales.orderid=orderIdLast.isNotEmpty?int.parse(orderIdLast.first.orderid!=null?orderIdLast.first.orderid.toString():'0')+1:1;
           var item=await sqlServerDatabaseHelper.insertToOrdersDB(cartController.sales);
           List<Sales> orderId=await sqlServerDatabaseHelper.retrieveSalesFromDb("SELECT TOP 1 id FROM sma_orders WHERE created_by = '${appDataController.appData.userId}' ORDER BY date DESC;");
           id=int.parse(orderId.first.id.toString());
@@ -449,6 +449,7 @@ class OrderController with ChangeNotifier {
   }
 
   setOrderData(Sales invoices,ServerSocket serverSocket,AppDataController appDataController)async{
+    print("${invoices.toMap()}");
     if(appDataController.connectCashier.type==1){
       if(await NetworkCheckerImplement().getLocalIPAddress()!=''){
         orderItemsList=await serverSocket.getOrderItemsFromServer(appDataController, invoices.id.toString());

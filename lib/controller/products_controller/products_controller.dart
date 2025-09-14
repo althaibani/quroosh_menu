@@ -131,7 +131,7 @@ LIMIT 15;
         ' LIMIT 100 OFFSET $paraOffset;':
 
         !isSub?'SELECT DISTINCT a.* FROM sma_products a, sma_warehouses_products b WHERE a.code = b.code AND a.hide_pos = 0 AND   b.warehouse_id = "${appDataController.appData.warehouseId}" AND category_id = "$categei" LIMIT 100 OFFSET $paraOffset;'
-            :'SELECT DISTINCT a.* FROM sma_products a, sma_warehouses_products b WHERE a.code = b.code AND a.hide_pos = 0 AND   b.warehouse_id = "${appDataController.appData.warehouseId}" AND subcategory_id = "$categei" LIMIT 100 OFFSET $paraOffset;'
+            :'SELECT DISTINCT a.*, a.category_id FROM sma_products a JOIN sma_warehouses_products b ON a.code = b.code WHERE a.hide_pos = 0 AND b.warehouse_id = "${appDataController.appData.warehouseId}" AND (a.category_id = "$categei" OR a.subcategory_id = "$categei") LIMIT 100 OFFSET $paraOffset;'
       //'SELECT  a.* FROM sma_products a,sma_warehouses_products b WHERE a.id=b.product_id and a.hide_pos=0 and b.warehouse_id="${appDataController.appData.warehouseId}"  and category_id = "$categei" LIMIT 100 OFFSET $paraOffset;'
     );
     _productsList=_productsList+products;
@@ -169,7 +169,7 @@ LIMIT 15;
     notifyListeners();
   }
   fetchCategories(AppDataController appDataController,{bool inProduct=false,bool allProducts=false,bool isFavorite=false}) async {
-    categoriesList = await _databaseHelper.retrieveCategoriesFromDb('SELECT * FROM sma_categories where hide_pos=0 and parent_id="0" ');
+    categoriesList = await _databaseHelper.retrieveCategoriesFromDb('SELECT * FROM sma_categories c WHERE c.hide_pos = 0 AND c.parent_id = 0 AND EXISTS ( SELECT 1 FROM sma_products p WHERE p.category_id = c.id);');
     fetchPromoData(0);
 
     if(categoriesList.isNotEmpty){
@@ -191,7 +191,7 @@ LIMIT 15;
     notifyListeners();
   }
   setSupCategoriesList(Categories categories)async{
-    supCategoriesList = await _databaseHelper.retrieveCategoriesFromDb('SELECT * FROM sma_categories where hide_pos=0 and parent_id="${categories.id}" ');
+    supCategoriesList = await _databaseHelper.retrieveCategoriesFromDb('SELECT * FROM sma_categories c WHERE c.hide_pos = 0 AND c.parent_id = "${categories.id}" AND EXISTS ( SELECT 1 FROM sma_products p WHERE p.category_id = c.id OR p.subcategory_id = c.id );');
     _supCategoriesList=supCategoriesList;
     notifyListeners();
   }
