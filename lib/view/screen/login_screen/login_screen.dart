@@ -481,7 +481,7 @@ class _LoginScreenState extends State<LoginScreen> {
           print("$value value");
           if(value==1){
             Navigator.pop(context);
-            context.go('/MenuScreen');
+            context.go('/OrderTypeScreen');
           }else if(value==2){
             Navigator.pop(context);
             ToastWidget.getToastModel(LocaleKeys.invalid_api_key.tr(), context);
