@@ -199,7 +199,7 @@ class orderScreen extends State<OrderScreen> {
                     SearchWidget(
                       controller: orderController.invoiceFilterController,
                       onChanged: orderController.ordersFilter,
-                      width: isOrientation?size.width/2:size.width/1.3,
+                      width: isOrientation?size.width/2:size.width/1.5,
                     ),
 
                     InkWell(

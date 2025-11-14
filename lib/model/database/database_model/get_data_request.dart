@@ -20,6 +20,7 @@ import 'package:quroosh_menu/model/database/database_model/warehouses.dart';
 import 'package:quroosh_menu/model/database/database_model/warehouses_products.dart';
 
 import 'categories.dart';
+import 'combo_items.dart';
 import 'companies.dart';
 import 'coupons.dart';
 import 'currencies.dart';
@@ -28,6 +29,7 @@ import 'dept.dart';
 import 'expense_categories.dart';
 import 'gift_cards.dart';
 import 'gl_payment_methods.dart';
+import 'modifiers.dart';
 
 class GetDataRequest {
   List<Categories>? categories;
@@ -474,6 +476,53 @@ class GetCoupons{
           json['coupons'][0] is Map<String, dynamic>
           ? List<Coupons>.from(json['coupons'].map((x) => Coupons.fromJson(x)))
           : null,
+    );
+  }
+}
+
+class GetModifiers{
+  List<Modifier>? modifier;
+  List<CategoryModifier>? categoryModifier;
+  int? total;
+  var start,limit;
+  GetModifiers({this.modifier,this.categoryModifier,this.total,this.start,this.limit});
+  factory GetModifiers.fromJson(Map<String, dynamic> json) {
+    print("$json json");
+    return GetModifiers(
+        modifier: json['modifiers'] != null
+            ? List<Modifier>.from(json['modifiers'].map((x){
+          return Modifier.fromMap(x);
+        }))
+            : null,
+        categoryModifier: json['category_modifiers'] != null
+            ? List<CategoryModifier>.from(json['category_modifiers'].map((x){
+          return CategoryModifier.fromMap(x);
+        }))
+            : null,
+        total: int.parse(json['total']!= null?json['total'].toString():"0"),
+        start: json['start'],
+        limit: json['limit']
+    );
+  }
+}
+class GetComboItems{
+  List<ComboItem>? comboItem;
+  int? total;
+  var start,limit;
+  GetComboItems({this.comboItem,this.total,this.start,this.limit});
+  factory GetComboItems.fromJson(Map<String, dynamic> json) {
+    return GetComboItems(
+        comboItem: json['data'] != null &&
+            json['data'] is List &&
+            json['data'].isNotEmpty &&
+            json['data'][0] is Map<String, dynamic>
+            ? List<ComboItem>.from(json['data'].map((x){
+          return ComboItem.fromMap(x);
+        }))
+            : null,
+        total: int.parse(json['total']!= null?json['total'].toString():"0"),
+        start: json['start'],
+        limit: json['limit']
     );
   }
 }

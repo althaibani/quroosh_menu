@@ -10,6 +10,7 @@ class AppDataModel {
     var firstName;
     var salesmanId;
     bool isPrintInvoices;
+    bool overselling;
     bool editPrice;
     bool allowDiscount;
     bool isTobacco;
@@ -60,6 +61,7 @@ class AppDataModel {
         this.vatRegNo,
         this.crNo,
         this.phone,
+        this.overselling=false,
         this.warehousesName,
         this.warehouseAddress,
         this.logoImageUrl,
@@ -117,6 +119,7 @@ class AppDataModel {
             symbolLogoUrl: map['symbol_logo_url'],
             logoImage: map['logo'],
             isStation: map['isStation']==1?true:false,
+            overselling: map['overselling']==1?true:false,
             isLaundry: map['IsLundry']==1?true:false,
             returnPrefix: map['return_prefix'],
             paymentPrefix: map['payment_prefix'],
@@ -169,6 +172,7 @@ class AppDataModel {
             'sales_prefix': salesPrefix,
             'default_biller': defaultBiller,
             'IsResturant': isRestaurant?1:0,
+            'overselling': overselling?1:0,
             'delete_from_cart': deleteFromCart?1:0,
             'plus_minus_from_cart': plusMinusFromCart?1:0,
             'default_customer_phone': defaultCustomerPhone,

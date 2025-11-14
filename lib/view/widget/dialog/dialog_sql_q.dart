@@ -15,6 +15,7 @@ class DialogSqlQ  extends StatelessWidget {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     bool isOrientation = MediaQuery.of(context).orientation == Orientation.landscape;
+    AppDataController appDataController=Provider.of(context);
     SqlServerController sqlServerController=Provider.of(context);
     return SizedBox(
         width: isOrientation?size.width*0.45:size.height*0.6,
@@ -87,7 +88,7 @@ class DialogSqlQ  extends StatelessWidget {
                         onTap: () async {
                           if(notController.text!=""){
                             print("${notController.text} notController.text");
-                            await sqlServerController.doInsert(notController.text);
+                            await sqlServerController.doInsert(notController.text,appDataController);
                           }
                         },
                         child: Container(

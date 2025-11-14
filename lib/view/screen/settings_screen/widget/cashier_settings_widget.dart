@@ -156,11 +156,8 @@ class CashierSettingsWidget extends StatelessWidget {
               }else{
                 if (!sqlServerController.isConnected) {
                   if (await NetworkCheckerImplement().getLocalIPAddress()!='') {
-                    if(Platform.isAndroid){
-                      sqlServerController.connectToServer(appDataController);
-                    }else{
-                      sqlServerController.connectToServerIos(appDataController);
-                    }
+                    print("object");
+                    sqlServerController.getConnect(appDataController);
                   } else {
                     ToastWidget.getToast(LocaleKeys.wifi_wrong.tr());
                   }
@@ -369,7 +366,7 @@ class CashierSettingsWidget extends StatelessWidget {
         appDataController.setCashierSettingType(2);
       },
       child: Container(
-        width: isOrientation ? size.width / 4 : size.width / 1.5,
+        width: isOrientation ? size.width / 4 : size.width / 1.2,
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         margin: EdgeInsets.symmetric(vertical: 120),
         decoration: BoxDecoration(

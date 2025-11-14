@@ -171,7 +171,6 @@ LIMIT 15;
   fetchCategories(AppDataController appDataController,{bool inProduct=false,bool allProducts=false,bool isFavorite=false}) async {
     categoriesList = await _databaseHelper.retrieveCategoriesFromDb('SELECT * FROM sma_categories c WHERE c.hide_pos = 0 AND c.parent_id = 0 AND EXISTS ( SELECT 1 FROM sma_products p WHERE p.category_id = c.id);');
     fetchPromoData(0);
-
     if(categoriesList.isNotEmpty){
       await setSupCategoriesList(Categories.fromMap(categoriesList.first.toMap()));
       categories=Categories.fromMap(categoriesList.first.toMap());

@@ -78,6 +78,7 @@ class DatabaseSyncController with ChangeNotifier {
                 stopTimer();
                 await getAllProductsRequest();
                 await getDataWarehousesProductsRequest();
+                await getModifiersRequest();
                 appDataController.setApiKey(rAuthorize.apiKey, rAuthorize.warehouseCode);
                 appDataController.setTimerSyncDuration(DateTime.now().toString());
                 stopTimer();
@@ -427,6 +428,84 @@ class DatabaseSyncController with ChangeNotifier {
     }
   }
 
+  Future<int> getDataComboItemsRequest() async {
+    int responseType=1;
+    if (await NetworkCheckerImplement().isConnected) {
+      try {
+        loading=LocaleKeys.loading_whe.tr();
+        downloadProgress=0.0;
+        getDownloadProgress();
+        await RemoteDataSource().getDataRequest(
+            endPoint: ApiConstantsV2.comboItems,
+            query: {
+              "api-key": apiKey,
+              "warehouse_code": warehouseCode,
+            },
+            onReceiveProgress: showDownloadProgress
+        ).then((value) async {
+          if (value.statusCode == 200) {
+            GetComboItems getComboItems = GetComboItems.fromJson(value.data);
+            await insertComboItemsDataToDb(getComboItems);
+            downloadProgress = 100.0;
+          }else{
+            responseType=2;
+          }
+          print("response>c");
+        }
+        );
+      }catch(e){
+        print("$e getDataComboItemsRequest");
+      }}
+    else {
+      responseType=3;
+    }
+    notifyListeners();
+    return responseType;
+  }
+
+  Future<int> getModifiersRequest() async {
+    int responseType=1;
+    if (await NetworkCheckerImplement().isConnected) {
+      try {
+        await RemoteDataSource().getDataRequest(
+          endPoint: ApiConstantsV2.modifiers,
+          query: {
+            "api-key": apiKey,
+            "warehouse_code": warehouseCode,
+          },
+        ).then((value) async {
+          if (value.statusCode == 200) {
+            GetModifiers getModifiers = GetModifiers.fromJson(value.data);
+            await insertModifierDataToDb(getModifiers);
+          }else{
+            responseType=2;
+          }
+          print("response>c");
+        }
+        );
+      }catch(e){
+        print("$e getModifiersRequest");
+      }}
+    else {
+      responseType=3;
+    }
+    notifyListeners();
+    return responseType;
+  }
+  insertModifierDataToDb(GetModifiers getModifiers)async{
+    if(getModifiers.modifier !=null){
+      await _databaseHelper.insertTableDB("sma_modifiers",getModifiers.modifier);
+    }
+    if(getModifiers.categoryModifier !=null){
+      await _databaseHelper.insertTableDB("sma_category_modifiers",getModifiers.categoryModifier);
+    }
+  }
+  insertComboItemsDataToDb(GetComboItems getComboItems)async{
+    if(getComboItems.comboItem !=null){
+      await _databaseHelper.insertTableDB("sma_combos_items",getComboItems.comboItem);
+    }
+  }
+
   deleteTables()async{
     List tables=[];
     if(Platform.isAndroid){
@@ -474,6 +553,10 @@ class DatabaseSyncController with ChangeNotifier {
     tables.add("sma_coupons_categories");
     tables.add("sma_coupons_code");
     tables.add("sma_coupons_products");
+    tables.add("sma_modifiers");
+    tables.add("sma_category_modifiers");
+    tables.add("sma_combos_items");
+    tables.add("sma_sale_item_modifiers");
     for(int i=0;i<tables.length;i++){
       await _databaseHelper.deleteTableDataDb(tables[i]);
       await _databaseHelper.deleteTableDataSequenceDb(tables[i]);

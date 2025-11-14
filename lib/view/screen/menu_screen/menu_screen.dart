@@ -56,7 +56,7 @@ class menuScreen extends State<MenuScreen> {
     return Scaffold(
       backgroundColor: AppColors.whiteApp,
       appBar: customAooBare(context:context,title:'',hideIcon: true,onTap:()async{
-      },toolbarHeight:60,child:Expanded(flex: 2,child:Row(
+      },toolbarHeight:60,child:Expanded(flex: 3,child:Row(
         children: [
           Stack(
             children: [

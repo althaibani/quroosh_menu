@@ -3,6 +3,7 @@ import 'package:quroosh_menu/model/database/database_model/response_post_data.da
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../model/database/database_model/categories.dart';
+import '../../model/database/database_model/combo_items.dart';
 import '../../model/database/database_model/companies.dart';
 import '../../model/database/database_model/dept.dart';
 import '../../model/database/database_model/drop_down_model.dart';
@@ -136,6 +137,8 @@ class CartController with ChangeNotifier {
           }
         }
         unitsValue=unitsList.isNotEmpty?unitsList.first:Units();
+        bool checkQuantityBalance=await setComboItem(item,appDataController);
+        saleItem.checkQuantityBalance=checkQuantityBalance;
         List<SaleItems> results = saleItemsList.where((user) => user.product_code.toString()==item!.code.toString()
             && user.option_id.toString()==productVariants.id.toString()).toList();
         if(results.isNotEmpty){
@@ -209,7 +212,7 @@ class CartController with ChangeNotifier {
     }else{
       saleItem.isTobacco= 0;
     }
-    List<Promo> promo = await _databaseHelper.retrievePromoFromDb('SELECT * FROM sma_promo  WHERE date("now") BETWEEN  date(start_date) and  date(end_date) and offer_product_code=${item.code} and promo_type_id=10');
+    List<Promo> promo = await _databaseHelper.retrievePromoFromDb('SELECT * FROM sma_promo  WHERE date("now") BETWEEN  date(start_date) and  date(end_date) and offer_product_code="${item.code}" and promo_type_id=10');
     print("${promo.length} promo.length");
     if(promo.isNotEmpty){
       double promoDiscount=NumberConverter.convertPriceDouble(promo.first.fixed_off);
@@ -217,7 +220,7 @@ class CartController with ChangeNotifier {
       netUnitPrice = uPrice - promoDiscount;
       itemTax = netUnitPrice*taxRate;
       unitPrice=netUnitPrice+itemTax;
-      print("$uPrice uPrice");
+      print("$uPrice c");
       print("$netUnitPrice netUnitPrice");
       print("$unitPrice unitPrice");
       print("$promoDiscount promoDiscount");
@@ -227,9 +230,10 @@ class CartController with ChangeNotifier {
       print("${saleItem.uPrice} saleItem.uPrice");
       saleItem.promo_free=promo.first.id;
     }
-    itemTax = (itemTax * 100).roundToDouble() / 100;
-    netUnitPrice = (netUnitPrice * 100).roundToDouble() / 100;
-    unitPrice = (unitPrice * 100).roundToDouble() / 100;
+    itemTax = NumberConverter.convertPriceDoublePost(itemTax);
+    netUnitPrice = NumberConverter.convertPriceDoublePost(netUnitPrice);
+    unitPrice = NumberConverter.convertPriceDoublePost(unitPrice);
+    print("$unitPrice unitPrice");
     saleItem.item_tax= itemTax;
     saleItem.net_unit_price= netUnitPrice;
     saleItem.product_id= item.id;
@@ -264,6 +268,8 @@ class CartController with ChangeNotifier {
     if(appDataController.connectCashier.type==2){
       saleItem.new_order_item=1;
     }
+    print("${saleItem.unit_price} saleItem.category_name");
+
     notifyListeners();
   }
 
@@ -279,6 +285,26 @@ class CartController with ChangeNotifier {
     }
     getInvoiceTax();
     notifyListeners();
+  }
+  Future<bool> setComboItem(Products product,AppDataController appDataController)async {
+    if(product.type=="combo"){
+      List<ComboItem> comboItemList = await _databaseHelper.retrieveComboItemFromDb('SELECT * FROM sma_combos_items WHERE  product_id = "${product.id}" and type="standard" and quantity_balance<1');
+      if(comboItemList.isNotEmpty){
+        return false;
+      }
+    }
+    return true;
+  }
+  bool checkQuantity(AppDataController appDataController){
+    if(!appDataController.appData.overselling&& saleItem.product_type=='standard'&&saleItem.totalQuantity<1){
+      return true;
+    }else{
+      if(!appDataController.appData.overselling&&saleItem.product_type=='combo'&&!saleItem.checkQuantityBalance){
+        return true;
+      }else{
+        return false;
+      }
+    }
   }
 
   increaseItemQuantity() async{
@@ -562,6 +588,9 @@ class CartController with ChangeNotifier {
       double uPrice = ((item.unit_price)/(100+item.rate))*100;
       double totalBeforeTax=subtotal-tax;
       double totalItemPrice = (uPrice*item.unit_quantity);
+      print("$totalBeforeTax totalBeforeTax");
+      print("$uPrice uPrice");
+      print("$totalItemPrice totalItemPrice");
       double? unitPrice, itemTax, netUnitPrice, itemDiscount,itemCouponDiscount=0.0;
       if(item.isPromo){
         for(var items in item.promoItem!) {
@@ -621,6 +650,9 @@ class CartController with ChangeNotifier {
           }
         }
         netUnitPrice = totalItemPrice - (itemDiscount+itemCouponDiscount);
+        if(netUnitPrice.isNaN){
+          netUnitPrice=0.0;
+        }
         itemTax = (netUnitPrice)*item.taxRate;
         unitPrice=netUnitPrice+itemTax;
         item.item_tax=itemTax;
@@ -632,6 +664,9 @@ class CartController with ChangeNotifier {
         sales.total_tax  += double.parse(itemTax.toString());
         sales.total_discount+=itemDiscount;
         sales.totalCouponDiscount+=itemCouponDiscount;
+        print("${item.unit_price} unit_price.item");
+        print("${item.subtotal} unit_price.item");
+        print("${item.net_unit_price} unit_price.item");
       }
     }
     sales.shipping??=0.0;
@@ -1235,7 +1270,11 @@ class CartController with ChangeNotifier {
     if(appDataController.connectCashier.type==1) {
       deptList = await _databaseHelper.retrieveDeptFromDb('SELECT * FROM sma_dept');
     }else{
-      deptList = await sqlServerDatabaseHelper.retrieveDeptFromDb('SELECT * FROM sma_dept');
+      try{
+        deptList = await sqlServerDatabaseHelper.retrieveDeptFromDb('SELECT * FROM sma_dept');
+      }catch(e){
+        deptList = await _databaseHelper.retrieveDeptFromDb('SELECT * FROM sma_dept');
+      }
     }
     restEmpTypesList=await _databaseHelper.retrieveResturantEmpTypesFromDb('SELECT * FROM sma_resturant_emp_types ');
     dept=restEmpTypesList.isNotEmpty?deptList.first:Dept();

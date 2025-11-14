@@ -27,7 +27,7 @@ class AppDataController with ChangeNotifier {
   final TextEditingController ipAddressController = TextEditingController();
   ConnectCashier connectCashier=ConnectCashier(databaseName: 'olivetest');
   String timeString='';
-  String appVersion='V1.1.3';
+  String appVersion='V1.1.5';
   String? specificVersions;
   Payments paymentsVisa=Payments();
   ResturantTables resturantTables=ResturantTables();
@@ -112,6 +112,7 @@ class AppDataController with ChangeNotifier {
     appData.logoImage=listSettings.last.logo.toString();
     appData.logoImage2=listSettings.last.logo2.toString();
     appData.defaultCurrency=listSettings.last.default_currency.toString();
+    appData.overselling=int.parse(listSettings.last.overselling==null?"0":listSettings.last.overselling.toString())==1?true:false;
     List<Currencies> currencyList=await _databaseHelper.retrieveCurrencyFromDb('SELECT * FROM sma_currencies where code = "${appData.defaultCurrency}"');
     if(currencyList.isNotEmpty){
       appData.symbolLogoUrl=currencyList.first.symbol_logo_url.toString();

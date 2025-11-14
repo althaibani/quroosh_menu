@@ -134,6 +134,7 @@ class productDetailsScreen extends State<ProductDetailsScreen> {
                 children: [
                   customImage(),
                   customTitle(),
+                  cartController.productVariantsList.isNotEmpty?customVariants():Container(),
                   customRow(),
                   SizedBox(height: 10,),
                   customSlaider(),

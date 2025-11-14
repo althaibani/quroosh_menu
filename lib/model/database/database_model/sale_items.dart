@@ -10,6 +10,7 @@ class  SaleItems {
      operationValue,tax_method,unit_name,second_name,variants_name,itemPctDis,promo_percentageOff,buy_quantity,get_quantity,price;
  bool free_promo=false;
  bool isPromo=false;
+ bool checkQuantityBalance=false;
 
  List<SaleItems>? promoItem=[];
 
@@ -56,6 +57,7 @@ class  SaleItems {
    this.buy_quantity,
    this.get_quantity,
       this.category_name,
+   this.checkQuantityBalance=true,
    this.isPromo=false,
    this.free_promo=false,
       this.image,this.taxRate,this.second_name,this.variants_name,
@@ -97,6 +99,7 @@ class  SaleItems {
          tempPRoductCode: json["tempPRoductCode"],
          promo_free: json["promo_free"],
          isTobacco: json["isTobacco"],
+         checkQuantityBalance: json["checkQuantityBalance"]??false,
          uPrice: json["uPrice"],
          rUPrice: json["rUPrice"],
          category_name: json["category_name"]
@@ -116,6 +119,7 @@ class  SaleItems {
        itemPctDis: json["item_pct_dis"],
          item_tax: json["item_tax"],
          warehouse_id: json["warehouse_id"],
+       checkQuantityBalance: json["checkQuantityBalance"]??false,
          tax_rate_id: json["tax_rate_id"],
          tax: json["tax"],
          discount: json["discount"],
@@ -190,6 +194,7 @@ class  SaleItems {
        new_order_item: json["new_order_item"],
          comment: json["comment"],
          gst: json["gst"],
+       checkQuantityBalance: json["checkQuantityBalance"]??false,
          cgst: json["cgst"],
          sgst: json["sgst"],
          igst: json["igst"],
@@ -265,6 +270,7 @@ class  SaleItems {
      "unit_quantity":unit_quantity,
      "product_unit_code": product_unit_code,
      "comment": comment,
+     "checkQuantityBalance": checkQuantityBalance,
      "gst": gst,
      "cgst": cgst,
      "sgst": sgst,

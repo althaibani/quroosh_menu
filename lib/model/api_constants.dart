@@ -49,6 +49,8 @@ class ApiConstantsV2 {
   static String updatePrice = "/admin/api/v2/UpdatePrice";
   static String promos = "/admin/api/v2/Promos";
   static String billers = "/admin/api/v2/Billers";
+  static String comboItems = "/admin/api/v2/Comboitems";
+  static String modifiers = "/admin/api/v2/Modifiers";
 }
 class UrPayApiConstants {
   static String baseUrl = 'https://digitalpayments.alrajhibank.com.sa';

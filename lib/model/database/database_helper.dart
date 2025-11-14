@@ -9,6 +9,7 @@ import 'database_model/Printers.dart';
 import 'database_model/app_data_model.dart';
 import 'database_model/bluetooth_device.dart';
 import 'database_model/catch_receipt.dart';
+import 'database_model/combo_items.dart';
 import 'database_model/companies.dart';
 import 'database_model/connect_cashier.dart';
 import 'database_model/coupons.dart';
@@ -16,6 +17,7 @@ import 'database_model/currencies.dart';
 import 'database_model/dept.dart';
 import 'database_model/expense_categories.dart';
 import 'database_model/expenses.dart';
+import 'database_model/modifiers.dart';
 import 'database_model/payment_type.dart';
 import 'database_model/payments.dart';
 import 'database_model/pos_settings.dart';
@@ -2733,6 +2735,7 @@ CREATE TABLE IF NOT EXISTS `sma_data_app_use` (
 `default_customer_phone` TEXT,
 `default_customer_name` TEXT,
 `symbol_logo_url` text DEFAULT null,
+`overselling` tinyint(1) NOT NULL DEFAULT '1',
 `tobacco_tax` TINYINT(3) NOT NULL DEFAULT '100',
 `default_customer_id` TEXT
 );
@@ -2852,13 +2855,116 @@ CREATE TABLE IF NOT EXISTS `sma_coupons_products` (
 )
         '''
       );
+      db.execute(
+          '''
+CREATE TABLE IF NOT EXISTS `sma_modifiers` (
+`id` INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  `name` TEXT NOT NULL,
+  `image` varchar(55) DEFAULT NULL,
+  `price` decimal(25,4) NOT NULL
+       
+     );
+        '''
+      );
+      db.execute(
+          '''
+CREATE TABLE IF NOT EXISTS `sma_category_modifiers` (
+`id` INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    `category_id` INTEGER NOT NULL,
+    `modifier_id` INTEGER NOT NULL       
+     );
+     
+     CREATE INDEX IF NOT EXISTS idx_category_id ON sma_category_modifiers(category_id);
+     CREATE INDEX IF NOT EXISTS idx_modifier_id ON sma_category_modifiers(modifier_id);
+        '''
+      );
+      db.execute(
+          '''
+CREATE TABLE IF NOT EXISTS `sma_sale_item_modifiers` (
+`id` INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  `sale_item_id` int DEFAULT NULL,
+  `modifier_id` int DEFAULT NULL,
+  `quantity` decimal(15,4) NOT NULL,
+  `price` decimal(25,4) NOT NULL
+     );
+        '''
+      );
+      db.execute(
+          '''
+        CREATE TABLE `sma_combos_items` (
+  `id` INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  `item_code` varchar(55) NOT NULL,
+  `item_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `quantity` decimal(15,4) NOT NULL,
+  `quantity_balance` decimal(15,4) NOT NULL,
+  `unit_price` decimal(25,4) NOT NULL,
+  `type` varchar(55) NOT NULL DEFAULT 'standard',
+  `warehouse_id` int NOT NULL, 
+  `api` tinyint(1) DEFAULT '0'
+)
+        '''
+      );
 
-    }, version: 3,onUpgrade: _onUpgrade);
+    }, version: 4,onUpgrade: _onUpgrade);
     return db;
   }
 
   void _onUpgrade(Database db, int oldVersion, int newVersion){
     if(  oldVersion <newVersion){
+      db.execute("ALTER TABLE sma_data_app_use ADD COLUMN overselling tinyint(1) NOT NULL DEFAULT '1';");
+      db.execute(
+          '''
+CREATE TABLE IF NOT EXISTS `sma_modifiers` (
+`id` INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  `name` TEXT NOT NULL,
+  `image` varchar(55) DEFAULT NULL,
+  `price` decimal(25,4) NOT NULL
+       
+     );
+        '''
+      );
+      db.execute(
+          '''
+CREATE TABLE IF NOT EXISTS `sma_category_modifiers` (
+`id` INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    `category_id` INTEGER NOT NULL,
+    `modifier_id` INTEGER NOT NULL       
+     );
+     
+     CREATE INDEX IF NOT EXISTS idx_category_id ON sma_category_modifiers(category_id);
+     CREATE INDEX IF NOT EXISTS idx_modifier_id ON sma_category_modifiers(modifier_id);
+        '''
+      );
+      db.execute(
+          '''
+CREATE TABLE IF NOT EXISTS `sma_sale_item_modifiers` (
+`id` INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  `sale_item_id` int DEFAULT NULL,
+  `modifier_id` int DEFAULT NULL,
+  `quantity` decimal(15,4) NOT NULL,
+  `price` decimal(25,4) NOT NULL
+     );
+        '''
+      );
+      db.execute(
+          '''
+        CREATE TABLE `sma_combos_items` (
+  `id` INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  `item_code` varchar(55) NOT NULL,
+  `item_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `quantity` decimal(15,4) NOT NULL,
+  `quantity_balance` decimal(15,4) NOT NULL,
+  `unit_price` decimal(25,4) NOT NULL,
+  `type` varchar(55) NOT NULL DEFAULT 'standard',
+  `warehouse_id` int NOT NULL, 
+  `api` tinyint(1) DEFAULT '0'
+)
+        '''
+      );
+    }
+      if(  oldVersion <newVersion){
       db.execute("ALTER TABLE sma_currencies ADD COLUMN symbol_logo_url text DEFAULT null;");
       db.execute("ALTER TABLE sma_data_app_use ADD COLUMN symbol_logo_url text DEFAULT null;");
     }
@@ -4235,6 +4341,28 @@ CREATE TABLE IF NOT EXISTS `sma_coupons_products` (
         isDefault: taskMap[index]['isDefault']==1?true:false,
         isAvailable: taskMap[index]['isAvailable']==1?true:false,
       );
+    });
+  }
+  Future<List<ComboItem>> retrieveComboItemFromDb(rawQuery) async{
+    Database db = await initializeRestaurantDb();
+    List<Map<String, dynamic>> taskMap = await db.rawQuery(rawQuery);
+    return List.generate(taskMap.length, (index) {
+      return ComboItem.fromMap(taskMap[index]);
+    });
+  }
+
+  Future<List<Modifier>> retrieveModifierFromDb(rawQuery) async{
+    Database db = await initializeRestaurantDb();
+    List<Map<String, dynamic>> taskMap = await db.rawQuery(rawQuery);
+    return List.generate(taskMap.length, (index) {
+      return Modifier.fromMap(taskMap[index]);
+    });
+  }
+  Future<List<SaleItemModifier>> retrieveSaleItemModifierFromDb(rawQuery) async{
+    Database db = await initializeRestaurantDb();
+    List<Map<String, dynamic>> taskMap = await db.rawQuery(rawQuery);
+    return List.generate(taskMap.length, (index) {
+      return SaleItemModifier.fromMap(taskMap[index]);
     });
   }
 
