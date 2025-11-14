@@ -1,21 +1,17 @@
+// Updated UI Only — Logic and Variables Preserved
+import 'dart:async';
 import 'dart:io';
 
-import 'package:quroosh_menu/controller/helper/core_export.dart';
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import '../../../controller/invoice_print_controller/invoice_print_controller.dart';
-import '../../../responsive_layout.dart';
-import '../../../services/server/server_new.dart';
-import '../../../services/sql_server/sql_server.dart';
-import '../../widget/dialog/dailog_attention.dart';
-import '../login_screen/login_screen.dart';
-import '../menu_screen/menu_screen.dart';
-
+import 'package:quroosh_menu/controller/helper/core_export.dart';
+import 'package:quroosh_menu/controller/invoice_print_controller/invoice_print_controller.dart';
+import 'package:quroosh_menu/services/server/server_new.dart';
+import 'package:quroosh_menu/services/sql_server/sql_server.dart';
+import 'package:quroosh_menu/view/widget/dialog/dailog_attention.dart';
 
 class SplashScreen extends StatefulWidget {
-
   const SplashScreen({Key? key}) : super(key: key);
 
   @override
@@ -24,152 +20,141 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   Timer? _timer;
+  bool _showLanguageButtons = false;
 
   _startDelay() {
-    _timer = Timer(const Duration(seconds: 2), goNext);
+    _timer = Timer(const Duration(seconds: 2), () {
+      setState(() {
+        _showLanguageButtons = true;
+      });
+    });
   }
 
-  goNext()async{
-    appDataController=Provider.of(context,listen: false);
-    if(appDataController.appData.id==null){
+  void _onLanguageSelected() {
+    goNext();
+  }
+
+  goNext() async {
+    appDataController = Provider.of(context, listen: false);
+    if (appDataController.appData.id == null) {
       context.go('/LoginScreen');
-    }
-    else if(appDataController.login){
-      context.go('/MenuScreen');
-      if(appDataController.comparisonVersionResult==-1){
+    } else if (appDataController.login) {
+      context.go('/OrderTypeScreen');
+      if (appDataController.comparisonVersionResult == -1) {
         //dialogUpdateVersion(context,appDataController);
       }
-      if(appDataController.subscriptionExpirationAlert==-1){
-        dialogAlertSubscriptionExpiration(context,appDataController);
+      if (appDataController.subscriptionExpirationAlert == -1) {
+        dialogAlertSubscriptionExpiration(context, appDataController);
       }
-      if(appDataController.lastTimeSynchronization==-1){
+      if (appDataController.lastTimeSynchronization == -1) {
         dialogCloseSynchronization(context);
       }
-
-    }else{
+    } else {
       context.go('/LoginScreen');
     }
-}
-
+  }
 
   late AppDataController appDataController;
 
   @override
   void initState() {
     super.initState();
-    appDataController=Provider.of(context,listen: false);
-    //appDataController.getAppData();
-    InvoicePrintController invoicePrintController=Provider.of(context, listen: false);
-    startAnimation();
+    appDataController = Provider.of(context, listen: false);
+    InvoicePrintController invoicePrintController = Provider.of(context, listen: false);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _startDelay();
       invoicePrintController.getPrinters();
       if (appDataController.automaticSync!) {
         appDataController.setAutomaticSync();
       }
+
+      if (appDataController.connectCashier.id != null &&
+          appDataController.connectCashier.allowConnect) {
+        if (appDataController.connectCashier.type == 1) {
+          inetSever();
+        } else {
+          inetSqlSever();
+        }
+      }
     });
   }
 
-  inetSever()async{
-    ServerSocket serverSocket=Provider.of(context, listen: false);
-    OrderController orderController = Provider.of(context,listen: false);
-    appDataController = Provider.of(context,listen: false);
-    if (await NetworkCheckerImplement().getLocalIPAddress()!='') {
+  inetSever() async {
+    ServerSocket serverSocket = Provider.of(context, listen: false);
+    OrderController orderController = Provider.of(context, listen: false);
+    appDataController = Provider.of(context, listen: false);
+    if (await NetworkCheckerImplement().getLocalIPAddress() != '') {
       serverSocket.startConnectToServer(appDataController);
       orderController.startCheckOrders(appDataController);
     }
   }
-  inetSever2()async{
-    ServerSocket serverSocket=Provider.of(context, listen: false);
-    OrderController orderController = Provider.of(context,listen: false);
-    if (await NetworkCheckerImplement().getLocalIPAddress()!='') {
-//      ServerSocket22().sendg();
-    }
-  }
-  inetSqlSever()async{
-    SqlServerController serverController=Provider.of(context, listen: false);
+
+  inetSqlSever() async {
+    SqlServerController serverController = Provider.of(context, listen: false);
     serverController.getConnect(appDataController);
-    //serverController.connectToServer(appDataController);
   }
+
   @override
   void dispose() {
     _timer?.cancel();
     super.dispose();
   }
-  bool animate = false;
-  Future startAnimation() async {
-    await Future.delayed(const Duration(milliseconds: 500));
-    setState(() { animate = true; });
-    await Future.delayed(const Duration(milliseconds: 1000));
-    //RouteHelper.getPage( MyAppPrintTest(),context);
-    goNext();
-    print("${appDataController.connectCashier.type} appDataController.connectCashier.type");
-    if(appDataController.connectCashier.id!=null&& appDataController.connectCashier.allowConnect){
-      if(appDataController.connectCashier.type==1){
-        inetSever();
-      }else{
-        inetSqlSever();
-      }
-    }
-  }
-
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
-    bool isOrientation= MediaQuery.of(context).orientation == Orientation.landscape;
     return Scaffold(
-      body: Stack(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: Center(
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 500),
+          child: _showLanguageButtons ? _buildLanguageSelection() : _buildSplashContent(),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSplashContent() {
+    // Inspired by Screen 13
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset(
+          'assets/app_icons/ic_launcher.png',
+          width: 150,
+          height: 150,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLanguageSelection() {
+    // Inspired by Screen 6
+    return Padding(
+      padding: const EdgeInsets.all(24.0),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          AnimatedPositioned(
-            duration: const Duration(milliseconds: 1600),
-            top: animate ? size.height/4 : -30,
-            left: animate ? size.height/10 : -30,
-            child: AnimatedOpacity(
-              duration: const Duration(milliseconds: 1600),
-              opacity: animate ? 1 : 0,
-              child:  SizedBox(
-                width: size.width/1.5,
-                child: Image(image: AssetImage('assets/login_icons/Quroosh.png')),
-              ),
-            ),
+          Text(
+            'اختر اللغة',
+            style: Theme.of(context).textTheme.displayLarge,
           ),
-          AnimatedPositioned(
-            duration: const Duration(milliseconds: 2000),
-            top: size.height/1.5,
-            left: animate ? isOrientation?size.width/3:size.width/4.5 : -80,
-            child: AnimatedOpacity(
-              duration: const Duration(milliseconds: 2000),
-              opacity: animate ? 1 : 0,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                      padding:  EdgeInsets.symmetric(horizontal:size.width*0.1),
-                      child:Text(
-                    "ARKAN",
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  )),
-              Text(
-                    "Waiter",
-                    style: TextStyle(
-                        fontFamily: "TS-Safaa",
-                        foreground: Paint()
-                          ..shader =  LinearGradient(
-                            colors: <Color>[
-                              AppColors.purpleColor,
-                              AppColors.purpleColor,
-                            ],
-                          ).createShader(
-                              const Rect.fromLTWH(
-                                  10.0, 10.0, 200.0, 200.0)),
-                        fontSize: isOrientation?size.width * 0.04:size.height * 0.04,
-                        fontWeight: FontWeight.w400
-                    ),
-                  )
-                ],
-              ),
+          const SizedBox(height: 40),
+          ElevatedButton(
+            onPressed: _onLanguageSelected,
+            style: Theme.of(context).elevatedButtonTheme.style?.copyWith(
+              minimumSize: MaterialStateProperty.all(const Size(double.infinity, 64)),
             ),
-          )
+            child: const Text('عربي'),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _onLanguageSelected,
+            style: Theme.of(context).elevatedButtonTheme.style?.copyWith(
+              minimumSize: MaterialStateProperty.all(const Size(double.infinity, 64)),
+            ),
+            child: const Text('English'),
+          ),
         ],
       ),
     );

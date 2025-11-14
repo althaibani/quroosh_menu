@@ -3,6 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
 
+  // Kiosk Theme Colors
+  static const primary = Color(0xFF007BFF);
+  static const backgroundLight = Color(0xFFFFFFFF);
+  static const sectionLight = Color(0xFFF5F5F5);
+  static const textLight = Color(0xFF000000);
+
   //Primary Colors
   // final  Color purpleColor = const Color(0xff9A3CAD);
   // static const purpleColor =  Color(0xff10A9F4);

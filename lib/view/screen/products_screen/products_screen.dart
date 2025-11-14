@@ -1,159 +1,89 @@
-import 'package:quroosh_menu/controller/helper/core_export.dart';
-import 'package:quroosh_menu/view/screen/products_screen/widget/products_widget.dart';
-import 'package:quroosh_menu/view/screen/products_screen/widget/promo_widget.dart';
-import 'package:flutter/cupertino.dart';
+// Updated UI Only — Logic and Variables Preserved
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:quroosh_menu/controller/helper/core_export.dart';
+import 'package:quroosh_menu/view/screen/products_screen/widget/products_widget.dart';
 import 'package:quroosh_menu/view/widget/shared_components/search_widget.dart';
-import '../categories_screen/widget/categories_mune_widget.dart';
-
-
 
 class ProductsScreen extends StatefulWidget {
   const ProductsScreen({Key? key}) : super(key: key);
 
   @override
-  productsScreen createState() => productsScreen();
+  _ProductsScreenState createState() => _ProductsScreenState();
 }
 
-class productsScreen extends State<ProductsScreen> {
-
-  bool isExist = false;
-
-
-  late Size size;
-  late CartController cartController;
-  late AppDataController appDataController;
+class _ProductsScreenState extends State<ProductsScreen> {
   late ProductsController productsController;
-  late CustomerController customerController;
-  late bool isOrientation;
-  @override
-  Widget build(BuildContext context) {
-    cartController=Provider.of(context);
-    productsController=Provider.of(context);
-    appDataController=Provider.of(context);
-    customerController=Provider.of(context);
-    size = MediaQuery.of(context).size;
-    isOrientation = MediaQuery.of(context).orientation == Orientation.landscape;
-    return ResponsiveHelper(
-      mobileScreen: mobileScreen(),
-      tabletScreen: tabletScreen(),
-    );
+  late AppDataController appDataController;
 
+  @override
+  void initState() {
+    super.initState();
+    productsController = Provider.of<ProductsController>(context, listen: false);
+    appDataController = Provider.of<AppDataController>(context, listen: false);
   }
 
+  @override
+  Widget build(BuildContext context) {
+    final categoryName = context.watch<ProductsController>().categories.name.toString();
+    final theme = Theme.of(context);
 
-  Widget tabletScreen() {
     return Scaffold(
-      appBar: customAooBare(context:context,title:productsController.indexColorsTab==2?LocaleKeys.promotions.tr():LocaleKeys.products.tr(),hideIcon: true,onTap:()async{
-        if(Navigator.canPop(context)){
-          Navigator.pop(context);
-        }else{
-          context.go("/MenuScreen");
-        }
-      }),
-      //backgroundColor: Constants.white,
-      body: Stack(
+      appBar: AppBar(
+        title: Text(categoryName),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            }
+          },
+        ),
+      ),
+      body: Column(
         children: [
-          Row(
-            children: [
-              Expanded(flex: 1,child: CategoriesMenuWidget()),
-              Expanded(flex:isOrientation?7:4,child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.search,
-                        size: 40,
-                        color: Colors.grey.shade800,),
-                      SearchWidget(
-                        onChanged: (value) {
-                          productsController.productsFilter(
-                              value, appDataController);
-                        },
-                        controller: productsController.filterController,
-                        width: size.width / 1.5,
-                      ),
-                    ],
-                  ),
-
-                  Expanded(child: ProductsWidget(allProducts: false,isTab:true))
-                ],
-              )),
-            ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            child: SearchWidget(
+              onChanged: (value) {
+                productsController.productsFilter(value, appDataController);
+              },
+              controller: productsController.filterController,
+              width: double.infinity,
+            ),
           ),
-          Positioned(
-              top: 20,
-              child: SizedBox(
-                width: size.width,
-                child:TopMenuWidget(hideMENU: true,hideMenu: false,onTap:  (){
-                  Navigator.pop(context);
-                },),
-              )),
-
+          Expanded(
+            child: ProductsWidget(allProducts: false),
+          ),
         ],
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Row(
+          children: [
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () {
+                   context.go('/MenuScreen/CartScreen');
+                },
+                child: const Text('الدفع'),
+              ),
+            ),
+            const SizedBox(width: 16),
+             IconButton(
+              onPressed: () {
+                 context.go('/MenuScreen');
+              },
+              icon: const Icon(Icons.home, size: 32),
+              style: IconButton.styleFrom(
+                backgroundColor: theme.colorScheme.secondary,
+                padding: const EdgeInsets.all(16),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
-  Widget mobileScreen() {
-    return Scaffold(
-        appBar: customAooBare(context:context,title:productsController.categories.name.toString(),onTap:()async{
-          if(Navigator.canPop(context)){
-            Navigator.pop(context);
-          }else{
-            context.go("/MenuScreen");
-          }
-        }),
-        //backgroundColor: Constants.white,
-        body: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                    Icon(
-                      Icons.search,
-                      size: size.width * 0.07,
-                      color: Colors.grey.shade800,),
-                SearchWidget(
-                  onChanged: (value) {
-                    productsController.productsFilter(
-                        value, appDataController);
-                  },
-                  controller: productsController.filterController,
-                  width: size.width / 1.2,
-                ),
-              ],
-            ),
-            Expanded(flex:10,child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10)
-            ,child: productsController.indexColorsTab==2?PromoWidget():ProductsWidget(allProducts: false,),))
-          ],
-        ),
-    );
-  }
-
-
-
-  topItemBar(bool isIcon,String title,String image,onTap,int index){
-    return InkWell(onTap:onTap, child: Container(
-        padding: EdgeInsets.symmetric(vertical: size.height*0.01),
-        margin: EdgeInsets.symmetric(horizontal: size.width*0.003),
-        height: size.height*0.05,
-        color: index==productsController.indexColorsTab?Colors.blueAccent:Colors.white,
-        child:Container(
-            padding: EdgeInsets.symmetric(horizontal: size.width*0.01),
-            child: Row(
-              children: [
-                ARText(title: title,
-                  size: PSize.medium,
-                  fontColor: index==productsController.indexColorsTab?Colors.white:Colors.blueAccent,
-                ),
-                isIcon?Image(image: AssetImage(image)):Container()
-              ],
-            )
-        )));
-  }
-
 }

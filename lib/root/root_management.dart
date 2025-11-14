@@ -18,6 +18,11 @@ import '../view/screen/products_screen/products_screen.dart';
 import '../view/screen/settings_screen/setting_screen.dart';
 import '../view/screen/settings_screen/widget/cashier_settings_widget.dart';
 import '../view/screen/settings_screen/widget/table_setting_widget.dart';
+import 'package:quroosh_menu/view/screen/order_confirmation_screen/order_confirmation_screen.dart';
+import 'package:quroosh_menu/view/screen/payment_screen/card_payment_screen.dart';
+import 'package:quroosh_menu/view/screen/payment_screen/payment_screen.dart';
+import 'package/quroosh_menu/view/screen/order_type_screen/order_type_screen.dart';
+
 import '../view/screen/splash_screen/splash_screen.dart';
 import '../view/widget/dialog/bluetooth_printer_search2.dart';
 
@@ -33,6 +38,24 @@ final goRouter = GoRouter(
   debugLogDiagnostics: true,
   routes: [
     GoRoute(
+      path: '/PaymentScreen',
+      pageBuilder: (context, state) => const NoTransitionPage(
+        child: PaymentScreen(),
+      ),
+    ),
+    GoRoute(
+      path: '/CardPaymentScreen',
+      pageBuilder: (context, state) => const NoTransitionPage(
+        child: CardPaymentScreen(),
+      ),
+    ),
+    GoRoute(
+      path: '/OrderConfirmationScreen',
+      pageBuilder: (context, state) => const NoTransitionPage(
+        child: OrderConfirmationScreen(),
+      ),
+    ),
+    GoRoute(
       path: '/SplashScreen',
       pageBuilder: (context, state) => const NoTransitionPage(
         child: SplashScreen(),
@@ -42,6 +65,12 @@ final goRouter = GoRouter(
       path: '/LoginScreen',
       pageBuilder: (context, state) => const NoTransitionPage(
         child: LoginScreen(),
+      ),
+    ),
+    GoRoute(
+      path: '/OrderTypeScreen',
+      pageBuilder: (context, state) => const NoTransitionPage(
+        child: OrderTypeScreen(),
       ),
     ),
     GoRoute(

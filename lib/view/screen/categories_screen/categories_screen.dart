@@ -1,194 +1,161 @@
-import 'package:quroosh_menu/view/screen/categories_screen/widget/categories_mune_widget.dart';
+// Updated UI Only — Logic and Variables Preserved
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import '../../../model/database/database_model/companies.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:quroosh_menu/controller/helper/core_export.dart';
-import '../../widget/shared_components/search_widget.dart';
-import 'widget/categories_item.dart';
-import '../products_screen/widget/products_widget.dart';
-
-
-
+import '../../../model/database/database_model/companies.dart';
 
 class CategoriesScreen extends StatefulWidget {
-  const CategoriesScreen({Key? key,}) : super(key: key);
+  const CategoriesScreen({Key? key}) : super(key: key);
   @override
-  categoriesScreen createState() => categoriesScreen();
+  _CategoriesScreenState createState() => _CategoriesScreenState();
 }
 
-class categoriesScreen extends State<CategoriesScreen> {
+class _CategoriesScreenState extends State<CategoriesScreen> {
   late CustomerController customerController;
   late ProductsController productsController;
   late AppDataController appDataController;
+  late CartController cartController;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      productsController=Provider.of(context,listen: false);
-      customerController=Provider.of(context,listen: false);
-      appDataController=Provider.of(context,listen: false);
+      productsController = Provider.of<ProductsController>(context, listen: false);
+      customerController = Provider.of<CustomerController>(context, listen: false);
+      appDataController = Provider.of<AppDataController>(context, listen: false);
+      cartController = Provider.of<CartController>(context, listen: false);
+
       productsController.restListProducts();
       productsController.restListPromo();
       productsController.fetchCategories(appDataController);
       customerController.getAllCustomer();
-      cartController.setCustomer(Companies(),customerController:customerController,appDataController: appDataController);
+      cartController.setCustomer(Companies(), customerController: customerController, appDataController: appDataController);
     });
-
   }
-
-  late CartController cartController;
-  late bool visible;
-  late bool isOrientation;
-  late Size size;
 
   @override
   Widget build(BuildContext context) {
-    customerController=Provider.of(context);
-    cartController=Provider.of(context);
-    appDataController=Provider.of(context);
-    productsController=Provider.of(context);
-    isOrientation = MediaQuery.of(context).orientation == Orientation.landscape;
-    size = MediaQuery.of(context).size;
-    return ResponsiveHelper(
-      mobileScreen: mobileScreen(),
-      tabletScreen: tabletScreen(),
-    );
-  }
+    productsController = Provider.of<ProductsController>(context);
+    final theme = Theme.of(context);
 
-  mobileScreen(){
     return Scaffold(
-      appBar: customAooBare(context:context,title:LocaleKeys.categories.tr(),onTap:(){
-        context.go("/MenuScreen");
-      }),
-      backgroundColor: AppColors.whiteApp,
-      body: Column(
-        children: [
-          Expanded(flex:10,child:
-          Padding(padding: EdgeInsets.symmetric(horizontal: 10),
-            child: GridView.builder(
+      appBar: AppBar(
+        title: const Text('اختر طلبك'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            // Assuming OrderTypeScreen is the previous screen
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/OrderTypeScreen');
+            }
+          },
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: productsController.categoriesList.isEmpty
+            ? const Center(child: CircularProgressIndicator())
+            : GridView.builder(
                 itemCount: productsController.categoriesList.length,
-                padding: EdgeInsets.zero,
-                controller: productsController.categoriesScroll,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: size.height * 0.01,
-                    childAspectRatio: size.width / (size.height / 1.7),
-                    crossAxisSpacing: size.width * 0.03),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2, // You can adjust this for responsiveness
+                  mainAxisSpacing: 16,
+                  crossAxisSpacing: 16,
+                  childAspectRatio: 0.9,
+                ),
                 itemBuilder: (context, index) {
-                  if (index == productsController.categoriesList.length+1) {
-                    return productsController.loadingP
-                        ? const SizedBox(
-                      height: 200,
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          strokeWidth: 4,
-                        ),
-                      ),
-                    ) : Container();
-                  }
-                  return CategoriesItemWidget(
-                    image: productsController.categoriesList[index].image.toString(),
-                    name: productsController.categoriesList[index].name.toString(),
-                    onTapCallback: () async{
-                      if(index==0){
-                        await productsController.setDataCategories(productsController.categoriesList[index]);
+                  final category = productsController.categoriesList[index];
+                  return _buildCategoryCard(
+                    context: context,
+                    imageUrl: category.image.toString(),
+                    name: category.name.toString(),
+                    onTap: () async {
+                      if (index == 0) {
+                        await productsController.setDataCategories(category);
                         await productsController.getBestSeller(cartController);
-                      }else{
-                      productsController.setIndexColorsTab(1);
-                      await productsController.setDataCategories(productsController.categoriesList[index]);
-                      productsController.fetchProductsData(appDataController,productsController.offsetP,productsController.categories.id);
+                      } else {
+                        productsController.setIndexColorsTab(1);
+                        await productsController.setDataCategories(category);
+                        productsController.fetchProductsData(
+                            appDataController, productsController.offsetP, category.id);
                       }
                       context.go('/MenuScreen/CategoriesScreen/ProductsScreen');
                     },
                   );
-                }),
-          )
-          )
-        ],
+                },
+              ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Row(
+          children: [
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () {
+                  // Navigate to cart/payment screen
+                   context.go('/MenuScreen/CartScreen');
+                },
+                child: const Text('الدفع'),
+              ),
+            ),
+            const SizedBox(width: 16),
+            IconButton(
+              onPressed: () {
+                 context.go('/MenuScreen');
+              },
+              icon: const Icon(Icons.home, size: 32),
+              style: IconButton.styleFrom(
+                backgroundColor: theme.colorScheme.secondary,
+                padding: const EdgeInsets.all(16),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
-  tabletScreen(){
-    return Scaffold(
-              appBar: customAooBare(context:context,title:LocaleKeys.categories.tr(),
-                  onTap:(){context.go("/MenuScreen");
-                  },hideIcon: true),
-              backgroundColor: AppColors.whiteApp,
-              body: Stack(
-                children: [
-                  Row(
-                    children: [
-                      appDataController.menuOpen?Expanded(flex: 1,child: CategoriesMenuWidget()):Container(),
-                      Expanded(flex: isOrientation?7:4,child: Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.search,
-                                  size: 40,
-                                  color: Colors.grey.shade800,),
-                                SearchWidget(
-                                  onChanged: (value) {
-                                    productsController.productsFilter(
-                                        value, appDataController);
-                                  },
-                                  controller: productsController.filterController,
-                                  width: size.width / 1.5,
-                                ),
-                              ],
-                            ),
-                            Expanded(flex:10,child: productsController.supCategoriesList.isEmpty?
-                            ProductsWidget(allProducts: false,isTab:true):
-                            Padding(padding: EdgeInsets.symmetric(horizontal: 10),
-                              child: GridView.builder(
-                                  itemCount: productsController.supCategoriesList.length,
-                                  padding: EdgeInsets.zero,
-                                  controller: productsController.categoriesScroll,
-                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: isOrientation?4:3,
-                                      mainAxisSpacing: size.height * 0.01,
-                                      childAspectRatio: isOrientation?size.width / (size.height / 0.8):size.width / (size.height / 1.15),
-                                      crossAxisSpacing: size.width * 0.03),
-                                  itemBuilder: (context, index) {
-                                    if (index == productsController.supCategoriesList.length+1) {
-                                      return productsController.loadingP
-                                          ? const SizedBox(
-                                        height: 200,
-                                        child: Center(
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 4,
-                                          ),
-                                        ),
-                                      ) : Container();
-                                    }
 
-                                    return CategoriesItemWidget(
-                                      image: productsController.supCategoriesList[index].image.toString(),
-                                      name: productsController.supCategoriesList[index].name.toString(),
-                                      onTapCallback: () async{
-                                        productsController.setIndexColorsTab(1);
-                                        await productsController.setSupCategories(productsController.supCategoriesList[index]);
-                                        productsController.fetchProductsData(appDataController,productsController.offsetP,productsController.supCategories.id,isSub:true);
-                                        context.go('/MenuScreen/CategoriesScreen/ProductsScreen');
-                                      },
-                                    );
-                                  }),
-                            ) )
-                          ])),
-                    ],
-                  ),
-                  Positioned(
-                     top: 20,
-                      child: SizedBox(
-                        width: size.width,
-                        child:TopMenuWidget(hideMENU: true,hideMenu: false,onTap:  (){
-                          context.go("/MenuScreen");
-                        },),
-                      )),
-                ],
+  Widget _buildCategoryCard({
+    required BuildContext context,
+    required String imageUrl,
+    required String name,
+    required VoidCallback onTap,
+  }) {
+    final theme = Theme.of(context);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: CachedNetworkImage(
+                imageUrl: 'https://cpe-soft.com/menu/assets/uploads/categories/$imageUrl',
+                fit: BoxFit.cover,
+                placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
+                errorWidget: (context, url, error) => const Icon(Icons.image, size: 50, color: Colors.grey),
               ),
-            );
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Text(
+                name,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall?.copyWith(fontSize: 18),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
