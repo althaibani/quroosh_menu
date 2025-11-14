@@ -114,7 +114,7 @@ class ArkanWaiter extends StatelessWidget with RouteAware {
                                                   locale: context.locale,
                                                   title: 'Arkan Menu',
                                                   debugShowCheckedModeBanner: false,
-                                                  theme: AppTheme.theme,
+                                                  theme: AppTheme.kioskTheme,
                                                   builder: EasyLoading.init(),
                                                   // home: const LoginScreen(),
                                                 );

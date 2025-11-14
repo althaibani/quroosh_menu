@@ -99,6 +99,7 @@ flutter:
     - assets/payment_icons/
     - assets/image_use/
     - assets/app_icons/
+    - assets/images/
     - assets/HacenTunisia.ttf
     - assets/translations/ar-EG.json
     - assets/translations/en-US.json
