@@ -188,7 +188,7 @@ class _SynchronizationDialog  extends State<SynchronizationDialog> {
                 enabled: true,
                 suggestionDirection: SuggestionDirection.down,
                 suggestionStyle: Theme.of(context).textTheme.titleSmall,
-                searchInputDecoration: SearchInputDecoration(
+                searchInputDecoration: InputDecoration(
                     isDense: true,
                     border: const OutlineInputBorder(),
                     contentPadding: EdgeInsets.symmetric(

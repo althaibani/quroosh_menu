@@ -87,6 +87,7 @@ class categoriesScreen extends State<CategoriesScreen> {
                       ),
                     ) : Container();
                   }
+                  print("${productsController.categoriesList[index].name.toString()}-${productsController.categoriesList[index].id.toString()}");
                   return CategoriesItemWidget(
                     image: productsController.categoriesList[index].image.toString(),
                     name: productsController.categoriesList[index].name.toString(),

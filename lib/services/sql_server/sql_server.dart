@@ -6,9 +6,8 @@ import 'package:quroosh_menu/controller/helper/core_export.dart';
 import 'package:quroosh_menu/model/database/database_model/sales.dart';
 import 'package:quroosh_menu/model/database/database_model/server_message_data.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:mssql_connection/mssql_connection.dart';
+//import 'package:mssql_connection/mssql_connection.dart';
 import 'package:network_info_plus/network_info_plus.dart';
-import 'package:ready_extensions_dart/ready_extensions_dart.dart';
 
 
 
@@ -28,13 +27,14 @@ class SqlServerController with ChangeNotifier {
   final _rand = Random();
 
   final SqlServerDatabaseHelper sqlServerDatabaseHelper= SqlServerDatabaseHelper();
-  MssqlConnection sqlConnection = MssqlConnection.getInstance();
+//  MssqlConnection sqlConnection = MssqlConnection.getInstance();
+  var sqlConnection;
   late MySQLConnection mySQLConnection;
 
   Future<bool> getConnect(AppDataController appDataController) async {
     if (await NetworkCheckerImplement().getLocalIPAddress() != '') {
       if (Platform.isAndroid) {
-        sqlConnection = MssqlConnection.getInstance();
+//        sqlConnection = MssqlConnection.getInstance();
         print("getConnect");
         await connectToServer(appDataController);
         _startHealthMonitor(appDataController);
@@ -146,7 +146,7 @@ class SqlServerController with ChangeNotifier {
 
     try {
       if (Platform.isAndroid) {
-        sqlConnection = MssqlConnection.getInstance();
+//        sqlConnection = MssqlConnection.getInstance();
         await connectToServer(appDataController);
       } else {
         await connectToServerIos(appDataController);

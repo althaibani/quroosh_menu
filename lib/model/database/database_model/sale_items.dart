@@ -1,5 +1,7 @@
 import 'package:quroosh_menu/controller/helper/core_export.dart';
 
+import 'modifiers.dart' show Modifier;
+
 class  SaleItems {
  var id,sale_id,product_code,product_id,product_type,product_name,option_id,net_unit_price
  ,unit_price,uPrice,rUPrice,quantity,item_tax,warehouse_id,tax_rate_id,tax,discount,item_discount,subtotal,
@@ -13,6 +15,7 @@ class  SaleItems {
  bool checkQuantityBalance=false;
 
  List<SaleItems>? promoItem=[];
+ List<Modifier>? modifiers = [];
 
  SaleItems({
       this.id,
@@ -59,6 +62,7 @@ class  SaleItems {
       this.category_name,
    this.checkQuantityBalance=true,
    this.isPromo=false,
+   this.modifiers,
    this.free_promo=false,
       this.image,this.taxRate,this.second_name,this.variants_name,
    this.rate,this.totalQuantity,this.totalQuantityAll,this.operationValue,this.tax_method,this.unit_name});
@@ -102,6 +106,7 @@ class  SaleItems {
          checkQuantityBalance: json["checkQuantityBalance"]??false,
          uPrice: json["uPrice"],
          rUPrice: json["rUPrice"],
+         modifiers: (json['modifiers'] as List<dynamic>?)?.map((item) => Modifier.fromMap(item)).toList(),
          category_name: json["category_name"]
      );
  factory SaleItems.fromCartMap(Map<String, dynamic> json) =>
@@ -160,6 +165,7 @@ class  SaleItems {
        get_quantity: json["get_quantity"],
        buy_quantity: json["buy_quantity"],
        isPromo: json["isPromo"],
+       modifiers: (json['modifiers'] as List<dynamic>?)?.map((item) => Modifier.fromMap(item)).toList(),
        promoItem: (json['promoItem'] as List<dynamic>?)?.map((item) => SaleItems.fromCartMap(item)).toList(),
      );
  factory SaleItems.fromMapGet(Map<String, dynamic> json,sale_id) =>
@@ -201,10 +207,11 @@ class  SaleItems {
          warehouse_code: json["warehouse_code"],
          tempPRoductCode: json["tempPRoductCode"],
          promo_free: json["promo_free"],
+         modifiers: (json['modifiers'] as List<dynamic>?)?.map((item) => Modifier.fromMap(item)).toList(),
          category_name: json["category_name"],
      );
 
- Map<String, dynamic> toMap() {
+ Map<String, dynamic> toMap({showModifiers=false}) {
    return {
      "id": id,
      "sale_id": sale_id,
@@ -238,7 +245,9 @@ class  SaleItems {
      "warehouse_code": warehouse_code,
      "tempPRoductCode": tempPRoductCode,
      "promo_free": promo_free,
-     "category_name": category_name
+     "category_name": category_name,
+     if(showModifiers)
+       'modifiers': modifiers?.map((item) => item.toCartMap()).toList(),
    };
  }
  Map<String, dynamic> toCartMap() {
@@ -297,6 +306,7 @@ class  SaleItems {
      "isPromo": isPromo,
      "new_order_item": new_order_item,
      'promoItem': promoItem?.map((item) => item.toCartMap()).toList(),
+     'modifiers': modifiers?.map((item) => item.toCartMap()).toList(),
    };
  }
  Map<String, dynamic> toPostMap() {
@@ -323,6 +333,7 @@ class  SaleItems {
      "serial_no": serial_no??"",
      "item_discount": item_discount,
      "promo_free": promo_free,
+     'modifiers': modifiers?.map((item) => item.toCartMap()).toList(),
    };
  }
  Map<String, dynamic> toSqlMap() {

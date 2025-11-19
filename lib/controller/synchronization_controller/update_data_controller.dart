@@ -792,6 +792,42 @@ class UpdateDataController {
   }
 
 }
+  Future<int> getModifiersRequest() async {
+    int responseType=1;
+    if (await NetworkCheckerImplement().isConnected) {
+      try {
+        await RemoteDataSource().getDataRequest(
+          endPoint: ApiConstantsV2.modifiers,
+          query: {
+            "api-key": apiKey,
+            "warehouse_code": warehouseCode,
+          },
+        ).then((value) async {
+          if (value.statusCode == 200) {
+            GetModifiers getModifiers = GetModifiers.fromJson(value.data);
+            await insertModifierDataToDb(getModifiers);
+          }else{
+            responseType=2;
+          }
+          print("response>c");
+        }
+        );
+      }catch(e){
+        print("$e getModifiersRequest");
+      }}
+    else {
+      responseType=3;
+    }
+    return responseType;
+  }
+  insertModifierDataToDb(GetModifiers getModifiers)async{
+    if(getModifiers.modifier !=null){
+      await _databaseHelper.insertTableDB("sma_modifiers",getModifiers.modifier);
+    }
+    if(getModifiers.categoryModifier !=null){
+      await _databaseHelper.insertTableDB("sma_category_modifiers",getModifiers.categoryModifier);
+    }
+  }
 
 
 
@@ -821,6 +857,7 @@ class UpdateDataController {
         await postCustomerToApiIFNotFound();
         await compareCompaniesData();
         await getUpdateCurrenciesFromApi();
+        await getModifiersRequest();
         print("end updateSynchronizationData");
       } catch (e) {
         responseType = 2;
@@ -833,4 +870,5 @@ class UpdateDataController {
     print("$responseType responseType");
     return responseType;
   }
+
 }

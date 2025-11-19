@@ -180,7 +180,8 @@ final goRouter = GoRouter(
       pageBuilder: (context, state) =>  NoTransitionPage(
         child: PrintScreen(),
       ),
-    ),  ],
+    ),
+  ],
 );
 class Sample {
   bool fromCart;

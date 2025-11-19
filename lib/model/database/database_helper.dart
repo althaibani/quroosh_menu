@@ -18,6 +18,7 @@ import 'database_model/dept.dart';
 import 'database_model/expense_categories.dart';
 import 'database_model/expenses.dart';
 import 'database_model/modifiers.dart';
+import 'database_model/order_items.dart';
 import 'database_model/payment_type.dart';
 import 'database_model/payments.dart';
 import 'database_model/pos_settings.dart';
@@ -3022,6 +3023,24 @@ CREATE TABLE IF NOT EXISTS `sma_sale_item_modifiers` (
     });
     return taskId;
   }
+  Future<List<int>> insertSalesItemDB3(List<OrdersItems> saleItems) async {
+    Database _db = await initializeRestaurantDb();
+    List<int> insertedIds = [];
+
+    await _db.transaction((txn) async {
+      for (var item in saleItems) {
+        final id = await txn.insert(
+          "sma_order_items",
+          item.toMap(),
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+        insertedIds.add(id);
+      }
+    });
+
+    return insertedIds;
+  }
+
   Future<void> insertTableDB(tableName,newData) async {
     Database _db = await initializeRestaurantDb();
     await _db.transaction((txn) async {
@@ -3077,6 +3096,25 @@ CREATE TABLE IF NOT EXISTS `sma_sale_item_modifiers` (
       taskId = value;
     });
     return taskId;
+  }
+  Future<List<int>> insertSalesItemDB2(List<SaleItems> saleItems) async {
+    Database _db = await initializeRestaurantDb();
+    List<int> insertedIds = [];
+
+    await _db.transaction((txn) async {
+      for (var item in saleItems) {
+        if (!item.isPromo) {
+          final id = await txn.insert(
+            "sma_sale_items",
+            item.toMap(),
+            conflictAlgorithm: ConflictAlgorithm.replace,
+          );
+          insertedIds.add(id);
+        }
+      }
+    });
+
+    return insertedIds;
   }
 
   Future<void> deleteTableData(tableName,where,whereArgs) async {

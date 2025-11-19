@@ -7,7 +7,6 @@ list(APPEND FLUTTER_PLUGIN_LIST
   file_selector_windows
   flutter_pos_printer_platform_image_3
   maxx_sunmi_printer
-  mssql_connection
   url_launcher_windows
 )
 

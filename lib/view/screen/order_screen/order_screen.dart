@@ -31,7 +31,8 @@ class orderScreen extends State<OrderScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      getOrder();
+      Future.delayed(Duration(seconds: 1)).then((v)=>getOrder());
+
     });
   }
   getOrder()async{

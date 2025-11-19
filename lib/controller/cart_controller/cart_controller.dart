@@ -7,6 +7,7 @@ import '../../model/database/database_model/combo_items.dart';
 import '../../model/database/database_model/companies.dart';
 import '../../model/database/database_model/dept.dart';
 import '../../model/database/database_model/drop_down_model.dart';
+import '../../model/database/database_model/modifiers.dart';
 import '../../model/database/database_model/product_prices.dart';
 import '../../model/database/database_model/product_variants.dart';
 import '../../model/database/database_model/products.dart';
@@ -72,6 +73,7 @@ class CartController with ChangeNotifier {
   List<SaleItems> orderItemsList = [];
   List<SaleItems> saleItemsList = [];
   List saleItemsDeletedList = [];
+  List<Modifier> modifierList = [];
   List<DropDownModel2> orderTypeList = [
     DropDownModel2(id: 1, name: "محلي", Ename: "here"),
     DropDownModel2(id: 2, name: "سفري", Ename: "take out"),
@@ -114,7 +116,21 @@ class CartController with ChangeNotifier {
     if (item.id != null) {
       if (item.price != "" || item.price != " " || item.price != null || item.price != "null") {
         List<WarehousesProducts> warehousesProductsList = await _databaseHelper.retrieveWarehousesProductsFromDb('SELECT * FROM sma_warehouses_products WHERE  product_id = "${item.id}"');
-        saleItem.totalQuantityAll = warehousesProductsList.isNotEmpty ? warehousesProductsList.first.quantity??0 : 0;
+        try{
+          modifierList = await _databaseHelper.retrieveModifierFromDb('''
+  SELECT m.*
+  FROM sma_modifiers AS m
+  INNER JOIN sma_category_modifiers AS cm
+    ON m.id = cm.modifier_id
+  WHERE cm.category_id = ${item.category_id}
+  GROUP BY m.id;
+''');
+          print("${modifierList.length} modifierList.length");
+        }catch(e){
+          print("${modifierList.length} modifierList.length");
+          modifierList=[];
+        }
+        saleItem.modifiers=[];saleItem.totalQuantityAll = warehousesProductsList.isNotEmpty ? warehousesProductsList.first.quantity??0 : 0;
         unitsList = await _databaseHelper.retrieveAllUnitsFromDb('SELECT * FROM sma_units WHERE  id = ${item.unit ?? 0}');
         productVariantsList = promo?[]:await _databaseHelper.retrieveProductVariantsFromDb('SELECT * FROM sma_product_variants where product_id="${item.id}"');
         productVariants=productVariantsList.isNotEmpty?productVariantsList.first:ProductVariants();
@@ -313,6 +329,49 @@ class CartController with ChangeNotifier {
     saleItem.totalQuantity=saleItem.totalQuantityAll-saleItem.quantity;
     if(saleItem.isPromo){
       await setItemPromoQuantity();
+    }
+    getItemProcess();
+    notifyListeners();
+  }
+  addModifier(int index){
+    saleItem.modifiers??=[];
+    print("${modifierList[index].price} modifierList[index].price");
+    print("${saleItem.unit_price} saleItem.unit_price");
+    final modifier = modifierList[index];
+    if (saleItem.modifiers!.contains(modifier)) {
+      saleItem.modifiers?.remove(modifier);
+      saleItem.unit_price=saleItem.unit_price-NumberConverter.convertPriceDouble(modifierList[index].price);
+    } else {
+      saleItem.modifiers?.add(modifier);
+      saleItem.unit_price=saleItem.unit_price+NumberConverter.convertPriceDouble(modifierList[index].price);
+    }
+    getItemProcess();
+    notifyListeners();
+  }
+  void decreaseModifier(int index) {
+    final modifier = modifierList[index];
+    if (saleItem.modifiers!.contains(modifier)) {
+      modifier.qun -= 1;
+      final existing = saleItem.modifiers!.firstWhere((m) => m.id == modifier.id);
+      existing.qun = modifier.qun;
+//      existing.price=existing.qun*NumberConverter.convertPriceDouble(modifier.price);
+      saleItem.unit_price=saleItem.unit_price-NumberConverter.convertPriceDouble(existing.price);
+      if (modifier.qun <= 0) {
+        saleItem.modifiers!.remove(modifier);
+      }
+    }
+    getItemProcess();
+    notifyListeners();
+  }
+
+  void increaseModifier(int index) {
+    final modifier = modifierList[index];
+    if (saleItem.modifiers!.contains(modifier)) {
+      modifier.qun ++;
+      final existing = saleItem.modifiers!.firstWhere((m) => m.id == modifier.id);
+      existing.qun = modifier.qun;
+//      existing.price=existing.qun*NumberConverter.convertPriceDouble(modifier.price);
+      saleItem.unit_price=saleItem.unit_price+NumberConverter.convertPriceDouble(existing.price);
     }
     getItemProcess();
     notifyListeners();

@@ -317,7 +317,28 @@ class PrintSecondInvoiceWidget  extends StatelessWidget {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       size: fontSize,
                                     ),
-                                    invoiceDetailsList[index].comment!=null&&invoiceDetailsList[index].comment!=''?Divider(
+                                        if (invoiceDetailsList[index].modifiers != null &&
+                                            invoiceDetailsList[index].modifiers!.isNotEmpty)
+                                          Divider(
+                                            color: Colors.black,
+                                          ),
+                                        if (invoiceDetailsList[index].modifiers != null &&
+                                            invoiceDetailsList[index].modifiers!.isNotEmpty)
+                                          Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: invoiceDetailsList[index].modifiers!.map((m) {
+                                              return Padding(
+                                                padding: const EdgeInsets.only(top: 1),
+                                                child: PrText(
+                                                  title: "${m.qun} x ${m.name}",
+                                                  textAlign: TextAlign.right,
+                                                  mainAxisAlignment: MainAxisAlignment.end,
+                                                  size: fontSize,
+                                                ),
+                                              );
+                                            }).toList(),
+                                          ),
+                                        invoiceDetailsList[index].comment!=null&&invoiceDetailsList[index].comment!=''?Divider(
                                     color: Colors.black,
                                   ):Container(),
                                         invoiceDetailsList[index].comment!=null&&invoiceDetailsList[index].comment!=''?Row(

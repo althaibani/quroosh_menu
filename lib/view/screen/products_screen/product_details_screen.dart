@@ -90,6 +90,8 @@ class productDetailsScreen extends State<ProductDetailsScreen> {
                           customImage(),
                           customTitle(),
                           cartController.productVariantsList.isNotEmpty?customVariants():Container(),
+                          if(cartController.modifierList.isNotEmpty)
+                          modifierWidget(),
                           customRow(),
                           SizedBox(height: 10,),
                           customSlaider(),
@@ -135,6 +137,8 @@ class productDetailsScreen extends State<ProductDetailsScreen> {
                   customImage(),
                   customTitle(),
                   cartController.productVariantsList.isNotEmpty?customVariants():Container(),
+                  if(cartController.modifierList.isNotEmpty)
+                    modifierWidget(),
                   customRow(),
                   SizedBox(height: 10,),
                   customSlaider(),
@@ -220,6 +224,8 @@ class productDetailsScreen extends State<ProductDetailsScreen> {
         SizedBox(height: 15,),
         cartController.productVariantsList.isNotEmpty?customVariants():Container(),
         SizedBox(height: 15,),
+        if(cartController.modifierList.isNotEmpty)
+          modifierWidget(),
         InkWell(
           onTap: (){
             if(cartController.saleItem.subtotal!=null){
@@ -355,6 +361,115 @@ class productDetailsScreen extends State<ProductDetailsScreen> {
           ),
         ))
       ],
+    );
+  }
+
+  modifierWidget(){
+    return Column(
+      children: [
+        const Text("اضافات المنتج",
+            style:
+            TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: size.height*0.24,
+          child: ListView.builder(
+              padding: EdgeInsets.symmetric(vertical: size.height * 0.0),
+              scrollDirection: Axis.horizontal,
+              itemCount: cartController.modifierList.length,
+              itemBuilder: (context, index) {
+                return _addonCard(
+                    cartController.modifierList[index].name,
+                    cartController.modifierList[index].image,
+                    selectable: !cartController.saleItem.modifiers!.contains(cartController.modifierList[index]),
+                    counter: cartController.modifierList[index].qun,
+                    onAdd: (){
+                      cartController.increaseModifier(index);
+                    },
+                    onRemove: (){
+                      if(cartController.modifierList[index].qun==1){
+                        cartController.addModifier(index);
+                      }else{
+                        cartController.decreaseModifier(index);
+                      }
+                    },
+                    selectTap: (){
+                      cartController.addModifier(index);
+                    }
+                );
+
+              }),
+        ),
+      ],
+    );
+  }
+
+  Widget _addonCard(String title, String imageUrl,
+      {bool selectable = false,
+        var counter = 0,
+        VoidCallback? onAdd,
+        VoidCallback? selectTap,
+        VoidCallback? onRemove}) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        margin: const EdgeInsets.symmetric(horizontal: 7),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: Colors.grey[300]!),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          children: [
+            productsImageWidget(image:imageUrl, width: 60, height: 60, radius: 0,),
+            const SizedBox(height: 8),
+            Text(title,
+                style:
+                const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            if (selectable)
+              OutlinedButton(
+                onPressed: selectTap,
+                child: const Text("Select"),
+              )
+            else
+              _buildCounter(
+                count: counter,
+                onAdd: onAdd ?? () {},
+                onRemove: onRemove ?? () {},
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCounter({
+    required count,
+    required VoidCallback onAdd,
+    required VoidCallback onRemove,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.grey[100],
+        borderRadius: BorderRadius.circular(30),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        children: [
+          IconButton(
+            onPressed: onRemove,
+            icon: const Icon(Icons.remove, color: Colors.grey),
+          ),
+          Text("$count",
+              style:
+              const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          IconButton(
+            onPressed: onAdd,
+            icon: const Icon(Icons.add, color: AppColors.purpleColor),
+          ),
+        ],
+      ),
     );
   }
   customTitle({bool hideName=false}){

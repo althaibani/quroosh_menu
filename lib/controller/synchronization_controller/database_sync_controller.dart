@@ -79,6 +79,7 @@ class DatabaseSyncController with ChangeNotifier {
                 await getAllProductsRequest();
                 await getDataWarehousesProductsRequest();
                 await getModifiersRequest();
+                await getDataComboItemsRequest();
                 appDataController.setApiKey(rAuthorize.apiKey, rAuthorize.warehouseCode);
                 appDataController.setTimerSyncDuration(DateTime.now().toString());
                 stopTimer();

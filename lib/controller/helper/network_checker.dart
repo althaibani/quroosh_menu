@@ -1,6 +1,7 @@
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:network_info_plus/network_info_plus.dart';
-import 'package:ready_extensions_dart/ready_extensions_dart.dart';
+
+import 'arabic_english_numbers.dart';
 
 abstract class NetworkChecker {
   Future<bool> get isConnected;
@@ -14,26 +15,23 @@ class NetworkCheckerImplement implements NetworkChecker {
 
   Future<String> getLocalIPAddress() async {
     String? wifiIP;
-    try{
+    try {
       final info = NetworkInfo();
       wifiIP = await info.getWifiIP();
-      if (wifiIP!=null) {
+
+      if (wifiIP != null) {
         print('$wifiIP wifiIP');
-        return wifiIP.arabicToEnglishNumbers();
+        return wifiIP.toEnglishNumbers(); // <— التغيير هنا
       } else {
-        wifiIP='';
         print('No network connection');
+        wifiIP = '';
       }
-    }catch(e){
+    } catch (e) {
       print(e);
-     bool v= await NetworkCheckerImplement().isConnected;
-      if(v){
-        wifiIP='afadf';
-      }else{
-        wifiIP='';
-      }
+      wifiIP = '';
     }
-    return wifiIP.arabicToEnglishNumbers();
+
+    return wifiIP.toEnglishNumbers(); // <— التغيير هنا
   }
 }
 

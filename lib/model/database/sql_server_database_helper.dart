@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:quroosh_menu/controller/helper/core_export.dart';
-import 'package:mssql_connection/mssql_connection.dart';
+//import 'package:mssql_connection/mssql_connection.dart';
 import 'database_model/dept.dart';
 import 'database_model/resturant_tables.dart';
 import 'database_model/sale_items.dart';
@@ -10,8 +10,8 @@ import 'database_model/sales.dart';
 
 
 class SqlServerDatabaseHelper {
-  final sqlConnection = MssqlConnection.getInstance();
-
+//  final sqlConnection = MssqlConnection.getInstance();
+  var sqlConnection;
   Future<List<Sales>> retrieveSalesFromDb(query) async {
     var result ;
     result= await sqlConnection.getData(query);

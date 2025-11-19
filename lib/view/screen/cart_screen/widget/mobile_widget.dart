@@ -391,8 +391,7 @@ class MobileCartWidget extends StatelessWidget {
       closeLoadingDialog();
       dialogUpdateOrder(context, orderController, cartController, appDataController, serverSocket,invoicePrintController,printInvoice:printInvoice);
     } else {
-      bool addNewOrder=await orderController.addOrder(appDataController,
-          cartController,context,order: true);
+      bool addNewOrder=await orderController.addOrder(appDataController, cartController,context,order: true);
       if(addNewOrder){
         if(appDataController.connectCashier.type==1){
           await serverSocket.sendOrderToServer(appDataController,

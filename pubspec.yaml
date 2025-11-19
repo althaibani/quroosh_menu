@@ -22,29 +22,30 @@ dependencies:
   percent_indicator: ^4.2.3
   cached_network_image: ^3.3.1
   provider: ^6.1.2
-  sqflite: ^2.3.3
+  sqflite: '2.3.3+1'
   path: ^1.9.0
-  intl: ^0.19.0
+  intl:
   rflutter_alert: ^2.0.7
   flutter_animated_dialog_updated:
   fluttertoast: ^8.2.8
   shared_preferences: ^2.2.3
   dio: ^5.4.3+1
   charset_converter: ^2.2.0
-  easy_localization: ^3.0.7
+  easy_localization:
   visibility_detector: ^0.4.0+2
   flutter_barcode_listener: ^0.1.4
   image_picker: ^1.1.0
-  searchfield: ^1.0.1
+  searchfield: '1.0.1'
   google_fonts: ^4.0.4
   dropdown_search: ^5.0.6
   clipboard: ^0.1.3
-  sqflite_common_ffi: ^2.3.3
+  sqflite_common_ffi: '2.3.4+4'
+  sqlite3: ^2.5.0
   country_flags: ^2.2.0
   dotted_border:
   add_to_cart_animation: ^2.0.3
   table_calendar: ^3.0.9
-  syncfusion_flutter_gauges: ^25.1.40
+  syncfusion_flutter_gauges:
   url_launcher: ^6.2.4
   uuid: ^4.3.3
   open_file:
@@ -54,13 +55,12 @@ dependencies:
   responsive_builder: ^0.7.0
   flutter_widgetz: ^9.7.1
   network_info_plus:
-  go_router: ^14.1.3
+  go_router: ^12.1.3
   motion_tab_bar: ^2.0.4
   circular_bottom_navigation: ^2.4.0
   awesome_bottom_bar: ^1.2.4
   flutter_local_notifications: ^17.1.2
-  mssql_connection: ^2.0.1
-  ready_extensions_dart: ^1.3.1
+  #mssql_connection: ^2.0.1
   client_server_sockets: ^1.0.1
   html: ^0.15.4
   flutter_easyloading: ^3.0.5

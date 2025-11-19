@@ -12,6 +12,7 @@ import 'package:table_calendar/table_calendar.dart';
 import '../../model/database/database_helper.dart';
 import '../../model/database/database_model/companies.dart';
 import '../../model/database/database_model/drop_down_model.dart';
+import '../../model/database/database_model/modifiers.dart';
 import '../../model/database/database_model/sales.dart';
 import '../../model/database/database_model/server_message_data.dart';
 import '../../model/database/sql_server_database_helper.dart';
@@ -287,8 +288,26 @@ class OrderController with ChangeNotifier {
       for(var item in cartController.saleItemsList){
         ordersItemsList.add(OrdersItems.fromMap(item.toMap()));
       }
+      print("${ordersItemsList.length} ordersItemsList.length");
     if(appDataController.connectCashier.type==1){
-      await _databaseHelper.insertTableDB("sma_order_items", ordersItemsList);
+      List<int> idList=await _databaseHelper.insertSalesItemDB3(ordersItemsList);
+      List<SaleItemModifier > insertedItems = [];
+      for (int i = 0; i < cartController.saleItemsList.length; i++) {
+        var item = cartController.saleItemsList[i];
+        if (!item.isPromo) {
+          if (item.modifiers!=null&&item.modifiers!.isNotEmpty) {
+            for(var modifier in item.modifiers!){
+              insertedItems.add(SaleItemModifier(
+                quantity: modifier.qun,
+                price:modifier.price,
+                saleItemId:idList[i],
+                modifierId:modifier.id,
+              ));
+            }
+          }
+        }
+      }
+      await _databaseHelper.insertTableDB("sma_sale_item_modifiers", insertedItems);
     }
     }catch(e){
       print("$e cartController.sales.reference_no");

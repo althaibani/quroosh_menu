@@ -6,8 +6,8 @@ import 'package:quroosh_menu/model/database/database_model/server_message_data.d
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:network_info_plus/network_info_plus.dart';
-import 'package:ready_extensions_dart/ready_extensions_dart.dart';
 
+import '../../controller/helper/arabic_english_numbers.dart';
 import '../../root/root_management.dart';
 
 
@@ -237,21 +237,23 @@ class ServerSocket22 with ChangeNotifier {
 
   Future<String> getLocalIPAddress() async {
     String? wifiIP;
-    try{
+    try {
       final info = NetworkInfo();
-    wifiIP = await info.getWifiIP();
-    if (wifiIP!=null) {
-      print('$wifiIP wifiIP');
-      return wifiIP.arabicToEnglishNumbers();
-    } else {
-      wifiIP='';
-      print('No network connection');
-    }
-    }catch(e){
+      wifiIP = await info.getWifiIP();
+
+      if (wifiIP != null) {
+        print('$wifiIP wifiIP');
+        return wifiIP.toEnglishNumbers(); // <— التغيير هنا
+      } else {
+        print('No network connection');
+        wifiIP = '';
+      }
+    } catch (e) {
       print(e);
-      wifiIP='';
+      wifiIP = '';
     }
-    return wifiIP.arabicToEnglishNumbers();
+
+    return wifiIP.toEnglishNumbers(); // <— التغيير هنا
   }
   Future<void> serverMessage(var data,OrderController orderController,AppDataController appDataController)async{
     Map<String, dynamic>? dataMap =await dataJsonDecode2(data);
